@@ -187,8 +187,8 @@ function buildHubHtml(isEn) {
     : "XiaoMie Tools（小咩魔法系列软件）面向跨境电商卖家打造合规 AI 生产力工具矩阵：小咩魔法轮播视频（已上线）、小咩商品详情卖点生成器（已上线）与小咩魔法图片翻译（即将上线）。付款后通过 api.xiaomie.tools 邮箱账号自动即时开通。";
 
   const hubExtraLinks = isEn
-    ? `<a href="/">🇨🇳 简体中文</a><a href="/carousel/en/">Carousel Studio</a><a href="/collector/en/">Detail Generator</a>`
-    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/collector/">商品详情卖点生成器</a>`;
+    ? `<a href="/">🇨🇳 简体中文</a><a href="/carousel/en/">Carousel Studio</a><a href="/generator/en/">Detail Generator</a>`
+    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/generator/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="site">
@@ -302,7 +302,7 @@ function buildHubHtml(isEn) {
                 : "全球首创超便捷浏览器网页插件：自动分析并总结网页产品独特卖点、撰写独家故事，协助整理电商图片、视频与参数素材，智能去水印、去敏感词、去品牌词并过滤无关视频。"}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="${isEn ? "/collector/en/" : "/collector/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
+              <a class="btn btn-primary btn-sm" href="${isEn ? "/generator/en/" : "/generator/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
               <a class="btn btn-secondary btn-sm" href="${STUDIO_BASE_URL}" target="_blank" rel="noopener">${isEn ? "Workspace" : "下载与工作台"}</a>
             </div>
           </article>
@@ -492,8 +492,8 @@ function buildCarouselHtml(isEn) {
     : "小咩魔法轮播视频（Xiaomie Carousel Video Studio）：商品实拍图一键生成 30+ 语种母语配音视频与 SRT 字幕的在线 AI 工作台。";
 
   const extraLinks = isEn
-    ? `<a href="/">XiaoMie Hub</a><a href="/carousel/">🇨🇳 中文版</a><a href="/collector/en/">Detail Generator</a>`
-    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/collector/">商品详情卖点生成器</a>`;
+    ? `<a href="/">XiaoMie Hub</a><a href="/carousel/">🇨🇳 中文版</a><a href="/generator/en/">Detail Generator</a>`
+    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/generator/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="carousel">
@@ -963,7 +963,7 @@ function renderCatalogHtml(lang, t) {
     (l) => `  <link rel="alternate" hreflang="${l.code}" href="${getLangUrl(l)}" />`
   ).join("\n");
   const langOptions = LANGUAGES.map((l) => {
-    const u = l.slug ? `/collector/${l.slug}/` : `/collector/`;
+    const u = l.slug ? `/generator/${l.slug}/` : `/generator/`;
     return `<option value="${u}"${l.code === lang.code ? " selected" : ""}>${escapeHtml(l.label)}</option>`;
   }).join("");
 
@@ -1040,7 +1040,7 @@ function renderCatalogHtml(lang, t) {
   const pay = PAYMENTS_BY_LANG[lang.code] || PAYMENTS_BY_LANG.en;
   const profile = LOCALE_PROFILES_20[lang.code] || LOCALE_PROFILES_20["en"];
   const catalogLangLinks = LANGUAGES.map(
-    (l) => `<a href="${l.slug ? `/collector/${l.slug}/` : `/collector/`}">${escapeHtml(l.short)}</a>`
+    (l) => `<a href="${l.slug ? `/generator/${l.slug}/` : `/generator/`}">${escapeHtml(l.short)}</a>`
   ).join("");
 
   const sectionBlocks = {
@@ -1272,7 +1272,7 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Plans: $19/mo Starter, $69 100-Credit Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
 2. Xiaomie Product Detail & Selling Point Generator (小咩商品详情卖点生成器) — Live
-   - URL: https://xiaomie.tools/collector/
+   - URL: https://xiaomie.tools/generator/
    - AI productivity software for long-image OCR text recognition, automated product specification structuring, multi-language localized selling-point copywriting, and catalog layout export.
    - Plans: $9/mo Starter, $69 100-Item Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
@@ -1329,7 +1329,7 @@ function main() {
     const t = TRANSLATIONS[lang.code];
     if (!t) throw new Error(`Missing translations for ${lang.code}`);
     const html = renderCatalogHtml(lang, t);
-    const collectorPath = lang.slug ? `collector/${lang.slug}/index.html` : "collector/index.html";
+    const collectorPath = lang.slug ? `generator/${lang.slug}/index.html` : "generator/index.html";
     writeFileOut(collectorPath, html);
   }
 

@@ -12,7 +12,7 @@ export const APP_REGISTRY = {
     nameZh: "小咩商品详情卖点生成器",
     nameEn: "Xiaomie Product Detail & Selling Point Generator",
     fromName: "XiaoMie Tools",
-    homeUrl: "https://xiaomie.tools/collector/",
+    homeUrl: "https://xiaomie.tools/generator/",
     defaultTrialQuota: 20,
     plans: {
       monthly9: {
@@ -41,12 +41,12 @@ export const APP_REGISTRY = {
       },
     },
   },
-  collector: {
-    appId: "collector",
-    nameZh: "小咩魔法采集",
-    nameEn: "Xiaomie Magic Collector",
+  generator: {
+    appId: "generator",
+    nameZh: "小咩商品详情卖点生成器",
+    nameEn: "Xiaomie Detail Generator",
     fromName: "XiaoMie Tools",
-    homeUrl: "https://collector.xiaomie.tools/",
+    homeUrl: "https://generator.xiaomie.tools/",
     defaultTrialQuota: 20,
     plans: {
       pack100: {
@@ -55,7 +55,7 @@ export const APP_REGISTRY = {
         cny: 500,
         credits: 100,
         type: "pack",
-        title: "Magic Collector 100-Product Pack ($69)",
+        title: "Detail Generator 100-Product Pack ($69)",
       },
       lifetime: {
         amount: 139,
@@ -63,7 +63,7 @@ export const APP_REGISTRY = {
         cny: 999,
         credits: -1,
         type: "lifetime",
-        title: "Magic Collector Lifetime Pro ($139)",
+        title: "Detail Generator Lifetime Pro ($139)",
       },
     },
   },
@@ -187,7 +187,7 @@ export const APP_REGISTRY = {
   },
 };
 
-export const MEMBER_APP_IDS = ["collector", "carousel", "translator"];
+export const MEMBER_APP_IDS = ["generator", "carousel", "translator"];
 
 const PLAN_RANK = {
   trial: 1,

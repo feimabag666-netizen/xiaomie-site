@@ -1,7 +1,7 @@
 import { EXTRA_10_TRANSLATIONS } from "./catalog-i18n-extra10.mjs";
 
-export const SITE_BASE_URL = "https://xiaomie.tools/collector";
-export const STUDIO_BASE_URL = "https://xiaomie.tools/collector";
+export const SITE_BASE_URL = "https://xiaomie.tools/generator";
+export const STUDIO_BASE_URL = "https://xiaomie.tools/generator";
 export const API_BASE_URL = "https://api.xiaomie.tools";
 
 export const LANGUAGES = [
