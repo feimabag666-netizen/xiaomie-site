@@ -120,9 +120,11 @@ function renderSharedModals(langCode, appId = "catalog") {
       <div id="portalDashBox" style="display:none">
         <div class="portal-summary">
           <div><small>${isZh ? "当前登录邮箱" : "Account Email"}</small><strong id="portalUserEmail"></strong></div>
-          <div><small>${isZh ? "当前会员方案" : "Plan"}</small><strong id="portalUserPlan"></strong></div>
-          <div><small>${isZh ? "可用额度" : "Remaining Credits"}</small><strong id="portalUserQuota"></strong></div>
+          <div><small>${isZh ? "当前子项目方案" : "Current App Plan"}</small><strong id="portalUserPlan"></strong></div>
+          <div><small>${isZh ? "当前可用额度" : "Remaining Credits"}</small><strong id="portalUserQuota"></strong></div>
         </div>
+        <h4 style="margin:14px 0 8px;font-size:0.88rem">${isZh ? "全系列子项目权益总览（一账号通用）" : "All XiaoMie Apps Entitlements"}</h4>
+        <div id="portalAllAppsGrid" class="apps-entitlement-grid"></div>
         <h4 style="margin:14px 0 8px;font-size:0.88rem">${isZh ? "额度与授权记录" : "Credit Ledger"}</h4>
         <div id="portalLedgerList" class="ledger-list"></div>
         <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end">

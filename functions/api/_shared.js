@@ -41,6 +41,58 @@ export const APP_REGISTRY = {
       },
     },
   },
+  collector: {
+    appId: "collector",
+    nameZh: "小咩魔法采集",
+    nameEn: "Xiaomie Magic Collector",
+    fromName: "XiaoMie Tools",
+    homeUrl: "https://collector.xiaomie.tools/",
+    defaultTrialQuota: 20,
+    plans: {
+      pack100: {
+        amount: 69,
+        currency: "USD",
+        cny: 500,
+        credits: 100,
+        type: "pack",
+        title: "Magic Collector 100-Product Pack ($69)",
+      },
+      lifetime: {
+        amount: 139,
+        currency: "USD",
+        cny: 999,
+        credits: -1,
+        type: "lifetime",
+        title: "Magic Collector Lifetime Pro ($139)",
+      },
+    },
+  },
+  translator: {
+    appId: "translator",
+    nameZh: "小咩魔法图片翻译",
+    nameEn: "Xiaomie Magic Image Translator",
+    fromName: "XiaoMie Tools",
+    homeUrl: "https://xiaomie.tools/#suite",
+    defaultTrialQuota: 20,
+    plans: {
+      pack_1000: {
+        amount: 99,
+        currency: "USD",
+        cny: 699,
+        credits: 1000,
+        type: "pack",
+        title: "Image Translator 1000-Image Pack",
+      },
+      lifetime: {
+        amount: 299,
+        currency: "USD",
+        cny: 1999,
+        credits: -1,
+        type: "lifetime",
+        title: "Image Translator Lifetime Pro",
+      },
+    },
+  },
   carousel: {
     appId: "carousel",
     nameZh: "小咩魔法轮播视频",
@@ -135,9 +187,27 @@ export const APP_REGISTRY = {
   },
 };
 
+export const MEMBER_APP_IDS = ["collector", "carousel", "translator", "catalog"];
+
+const PLAN_RANK = {
+  trial: 1,
+  monthly: 2,
+  monthly9: 2,
+  monthly19: 2,
+  starter: 2,
+  pack50: 2,
+  pack100: 3,
+  pack_1000: 3,
+  annual: 4,
+  annual99: 4,
+  lifetime: 5,
+  free_vip: 6,
+};
+
+const OWNER_FREE_EMAILS = new Set(["feimabag666@gmail.com"]);
+
 export function resolveApp(rawAppId, fallback = "catalog") {
   const key = String(rawAppId || fallback).trim().toLowerCase();
-  if (key === "collector") return APP_REGISTRY.catalog;
   return APP_REGISTRY[key] || APP_REGISTRY[fallback] || APP_REGISTRY.site;
 }
 
@@ -172,14 +242,20 @@ export function getLedgerKey(appId, email) {
   return `acct:${appId}:${email.toLowerCase()}`;
 }
 
+function computeRemaining(acc) {
+  if (["lifetime", "annual", "annual99", "free_vip"].includes(acc.plan)) return -1;
+  return Math.max(0, (acc.quotaLimit || 0) - (acc.usedCount || 0));
+}
+
 export async function getOrInitAccount(env, app, email) {
+  const isOwnerFree = OWNER_FREE_EMAILS.has(email.toLowerCase());
   const defaultAcc = {
     email,
     app_id: app.appId,
-    plan: "trial",
-    quotaLimit: app.defaultTrialQuota,
+    plan: isOwnerFree ? "free_vip" : "trial",
+    quotaLimit: isOwnerFree ? 999999 : app.defaultTrialQuota,
     usedCount: 0,
-    remaining: app.defaultTrialQuota,
+    remaining: isOwnerFree ? -1 : app.defaultTrialQuota,
     updatedAt: new Date().toISOString(),
   };
 
@@ -190,14 +266,58 @@ export async function getOrInitAccount(env, app, email) {
   const key = getLedgerKey(app.appId, email);
   const existing = await env.XIAOMIE_KV.get(key, { type: "json" });
   if (existing) {
-    const remaining = existing.plan === "lifetime"
-      ? -1
-      : Math.max(0, (existing.quotaLimit || 0) - (existing.usedCount || 0));
-    return { ...existing, remaining, persisted: true };
+    if (isOwnerFree && existing.plan !== "free_vip") {
+      existing.plan = "free_vip";
+      existing.quotaLimit = 999999;
+    }
+    return { ...existing, remaining: computeRemaining(existing), persisted: true };
   }
 
   await env.XIAOMIE_KV.put(key, JSON.stringify(defaultAcc));
   return { ...defaultAcc, persisted: true };
+}
+
+export async function syncAppAccount(env, app, email, incoming = {}) {
+  const current = await getOrInitAccount(env, app, email);
+  const inPlan = String(incoming.plan || "trial").trim().toLowerCase();
+  const curRank = PLAN_RANK[current.plan] || 1;
+  const inRank = PLAN_RANK[inPlan] || 1;
+
+  const mergedPlan = inRank > curRank ? inPlan : current.plan;
+  const inLimit = Number.isFinite(Number(incoming.quotaLimit)) ? Math.max(0, Number(incoming.quotaLimit)) : current.quotaLimit;
+  const inUsed = Number.isFinite(Number(incoming.usedCount)) ? Math.max(0, Number(incoming.usedCount)) : current.usedCount;
+
+  const merged = {
+    ...current,
+    plan: mergedPlan,
+    quotaLimit: Math.max(current.quotaLimit || 0, inLimit),
+    usedCount: Math.max(current.usedCount || 0, inUsed),
+    note: incoming.note ? String(incoming.note).slice(0, 120) : current.note,
+    updatedAt: new Date().toISOString(),
+  };
+  merged.remaining = computeRemaining(merged);
+
+  if (env.XIAOMIE_KV) {
+    await env.XIAOMIE_KV.put(getLedgerKey(app.appId, email), JSON.stringify(merged));
+    merged.persisted = true;
+  }
+  return merged;
+}
+
+export async function getAllAppAccounts(env, email) {
+  return Promise.all(
+    MEMBER_APP_IDS.map(async (id) => {
+      const app = APP_REGISTRY[id];
+      const account = await getOrInitAccount(env, app, email);
+      return {
+        app_id: app.appId,
+        nameZh: app.nameZh,
+        nameEn: app.nameEn,
+        homeUrl: app.homeUrl,
+        account,
+      };
+    })
+  );
 }
 
 export async function sendSmtpEmail({ host, port, user, pass, fromName, replyTo, to, subject, textBody }) {

@@ -10,8 +10,9 @@
     });
   }
 
-  // User state (localStorage backed per app_id + API verified)
+  // User state (localStorage backed per app_id + unified email + API verified)
   const STORAGE_KEY = `xm_web_account_${APP_ID}_v1`;
+  const UNIFIED_EMAIL_KEY = "xm_web_unified_email_v1";
   let otpToken = "";
 
   async function apiPost(path, payload) {
@@ -59,7 +60,65 @@
   }
 
   function saveAccount(acc) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(acc)); } catch {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(acc));
+      if (acc.loggedIn && acc.email) {
+        localStorage.setItem(UNIFIED_EMAIL_KEY, acc.email);
+      } else if (!acc.loggedIn) {
+        localStorage.removeItem(UNIFIED_EMAIL_KEY);
+      }
+    } catch {}
+  }
+
+  function formatPlanLabel(plan) {
+    if (plan === "free_vip") return "💎 终身免费 VIP";
+    if (plan === "lifetime") return "👑 Lifetime Pro / 终身版";
+    if (plan === "annual" || plan === "annual99") return "👑 Annual Pro / 年费版";
+    if (plan === "pack_1000") return "⭐ 1000-Image Pack";
+    if (plan === "pack100") return "⭐ Growth Pack (100)";
+    if (plan === "pack50") return "⭐ Studio Pack (50)";
+    if (plan === "starter" || plan === "monthly" || plan === "monthly9" || plan === "monthly19") return "⭐ Monthly SaaS";
+    return "🎁 Free Trial / 免费体验";
+  }
+
+  function formatQuotaLabel(acc) {
+    if (!acc) return "—";
+    if (acc.remaining === -1 || ["lifetime", "annual", "annual99", "free_vip"].includes(acc.plan)) {
+      return "♾️ 无限 / Unlimited";
+    }
+    const rem = Math.max(0, (acc.quotaLimit || 0) - (acc.usedCount || 0));
+    return `${rem} / ${acc.quotaLimit || 0}`;
+  }
+
+  async function refreshAllAppsOverview(email) {
+    const grid = document.getElementById("portalAllAppsGrid");
+    if (!grid || !email) return;
+    grid.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-soft)">正在同步全系列子项目权益...</div>`;
+    try {
+      const res = await apiPost("/api/account", { action: "overview", email });
+      if (!res || !res.ok || !Array.isArray(res.apps)) {
+        grid.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-soft)">暂未获取到子项目权益汇总</div>`;
+        return;
+      }
+      const isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+      grid.innerHTML = res.apps
+        .map((item) => {
+          const name = isZh ? item.nameZh : item.nameEn;
+          const planText = formatPlanLabel(item.account?.plan);
+          const quotaText = formatQuotaLabel(item.account);
+          return `
+            <div class="app-entitlement-card">
+              <div class="app-entitlement-title">${name}</div>
+              <div class="app-entitlement-meta">${planText}</div>
+              <div class="app-entitlement-quota">${isZh ? "剩余额度" : "Credits"}: <strong>${quotaText}</strong></div>
+              <a class="app-entitlement-link" href="${item.homeUrl}" target="_blank" rel="noopener">${isZh ? "打开 / 管理 ↗" : "Open ↗"}</a>
+            </div>
+          `;
+        })
+        .join("");
+    } catch {
+      grid.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-soft)">网络波动，请稍后刷新</div>`;
+    }
   }
 
   function renderAccountUI() {
@@ -82,24 +141,10 @@
       dashBox.style.display = "block";
       if (emailEl) emailEl.textContent = `${acc.email} (${APP_ID})`;
       if (planEl) {
-        planEl.textContent =
-          acc.plan === "annual"
-            ? "👑 Annual Pro"
-            : acc.plan === "lifetime"
-            ? "👑 Lifetime Pro"
-            : acc.plan === "pack100"
-            ? "⭐ Growth Pack (100)"
-            : acc.plan === "starter" || acc.plan === "monthly"
-            ? "⭐ Starter SaaS"
-            : acc.plan === "pack50"
-            ? "⭐ Studio Pack (50)"
-            : "🎁 Free Trial";
+        planEl.textContent = formatPlanLabel(acc.plan);
       }
       if (quotaEl) {
-        quotaEl.textContent =
-          acc.plan === "lifetime" || acc.plan === "annual"
-            ? "Active Unlimited"
-            : `${Math.max(0, (acc.quotaLimit || 0) - (acc.usedCount || 0))} / ${acc.quotaLimit || 0}`;
+        quotaEl.textContent = formatQuotaLabel(acc);
       }
       if (ledgerEl) {
         ledgerEl.innerHTML = (acc.ledger || [])
@@ -109,6 +154,7 @@
           )
           .join("");
       }
+      refreshAllAppsOverview(acc.email);
     } else {
       loginBox.style.display = "block";
       dashBox.style.display = "none";
@@ -262,5 +308,23 @@
     });
   }
 
+  try {
+    const unifiedEmail = localStorage.getItem(UNIFIED_EMAIL_KEY);
+    const curAcc = loadAccount();
+    if (unifiedEmail && !curAcc.loggedIn) {
+      curAcc.loggedIn = true;
+      curAcc.email = unifiedEmail;
+      saveAccount(curAcc);
+    }
+  } catch {}
+
   renderAccountUI();
+
+  if (
+    accountModal &&
+    (window.location.hash === "#member" || new URLSearchParams(window.location.search).get("member") === "1")
+  ) {
+    renderAccountUI();
+    accountModal.showModal();
+  }
 })();

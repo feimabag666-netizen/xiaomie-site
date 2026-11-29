@@ -1,4 +1,12 @@
-import { getLedgerKey, getOrInitAccount, json, optionsResponse, resolveApp } from "./_shared.js";
+import {
+  getAllAppAccounts,
+  getLedgerKey,
+  getOrInitAccount,
+  json,
+  optionsResponse,
+  resolveApp,
+  syncAppAccount,
+} from "./_shared.js";
 
 export async function onRequestOptions() {
   return optionsResponse();
@@ -15,6 +23,16 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: "Invalid email address" }, 400);
     }
 
+    if (action === "overview") {
+      const apps = await getAllAppAccounts(context.env, email);
+      return json({ ok: true, email, apps });
+    }
+
+    if (action === "sync") {
+      const account = await syncAppAccount(context.env, app, email, body);
+      return json({ ok: true, app_id: app.appId, account });
+    }
+
     const account = await getOrInitAccount(context.env, app, email);
 
     if (action === "get") {
@@ -23,7 +41,7 @@ export async function onRequestPost(context) {
 
     if (action === "consume") {
       const count = Math.max(1, parseInt(body.count || 1, 10) || 1);
-      if (account.plan === "lifetime") {
+      if (["lifetime", "annual", "annual99", "free_vip"].includes(account.plan)) {
         return json({ ok: true, app_id: app.appId, account });
       }
       const remaining = Math.max(0, (account.quotaLimit || 0) - (account.usedCount || 0));
