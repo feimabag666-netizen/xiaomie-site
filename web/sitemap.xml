@@ -51,17 +51,22 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://xiaomie.tools/catalog/ja/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://xiaomie.tools/catalog/ko/</loc>
+    <loc>https://xiaomie.tools/catalog/ru/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://xiaomie.tools/catalog/es/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/pt-br/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/pt-pt/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
@@ -76,12 +81,57 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://xiaomie.tools/catalog/vi/</loc>
+    <loc>https://xiaomie.tools/catalog/it/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/pl/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/nl/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/tr/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/ar/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/ja/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/ko/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://xiaomie.tools/catalog/th/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/vi/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/id/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/catalog/ms/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>

@@ -297,8 +297,8 @@ function buildHubHtml(isEn) {
               <h3>${isEn ? "Xiaomie Product Catalog &amp; Selling Point Generator" : "小咩商品详情卖点生成器"}</h3>
               <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px">${isEn ? "小咩商品详情卖点生成器" : "Xiaomie Product Catalog & Selling Point Generator"}</p>
               <p>${isEn
-                ? "AI efficiency assistant for long-image OCR text recognition, automated product specification structuring, localized multi-language selling-point copywriting, and clean catalog export."
-                : "支持商品长图 OCR 文字识别、商品规格参数自动整理、多语种本地化卖点文案生成与商品目录排版导出的 AI 效率助手。"}</p>
+                ? "World-first browser web extension: automatically analyzes product pages, summarizes unique selling points, writes exclusive brand stories, and organizes e-commerce photos, videos & specs — with watermark, sensitive-word & brand-name removal plus video filtering."
+                : "全球首创超便捷浏览器网页插件：自动分析并总结网页产品独特卖点、撰写独家故事，协助整理电商图片、视频与参数素材，智能去水印、去敏感词、去品牌词并过滤无关视频。"}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-primary btn-sm" href="${isEn ? "/catalog/en/" : "/catalog/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
@@ -1023,8 +1023,11 @@ function main() {
   for (const lang of LANGUAGES) {
     const t = TRANSLATIONS[lang.code];
     if (!t) throw new Error(`Missing translations for ${lang.code}`);
+    const html = renderCatalogHtml(lang, t);
     const outPath = lang.slug ? `catalog/${lang.slug}/index.html` : "catalog/index.html";
-    writeFileOut(outPath, renderCatalogHtml(lang, t));
+    writeFileOut(outPath, html);
+    const collectorPath = lang.slug ? `collector/${lang.slug}/index.html` : "collector/index.html";
+    writeFileOut(collectorPath, html);
   }
 
   writeFileOut("terms/index.html", buildTermsHtml());

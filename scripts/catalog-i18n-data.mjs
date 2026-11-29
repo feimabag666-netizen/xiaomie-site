@@ -1,3 +1,5 @@
+import { EXTRA_10_TRANSLATIONS } from "./catalog-i18n-extra10.mjs";
+
 export const SITE_BASE_URL = "https://xiaomie.tools/catalog";
 export const STUDIO_BASE_URL = "https://xiaomie.tools/collector";
 export const API_BASE_URL = "https://api.xiaomie.tools";
@@ -6,53 +8,63 @@ export const LANGUAGES = [
   { code: "zh-CN", slug: "", label: "简体中文", short: "简中", dir: "ltr", ogLocale: "zh_CN", market: "中国大陆及全球华人跨境商家" },
   { code: "zh-TW", slug: "zh-tw", label: "繁體中文", short: "繁中", dir: "ltr", ogLocale: "zh_TW", market: "台灣、香港與全球華語跨境商家" },
   { code: "en", slug: "en", label: "English", short: "EN", dir: "ltr", ogLocale: "en_US", market: "Global E-Commerce Teams & SaaS Sellers" },
-  { code: "ja", slug: "ja", label: "日本語", short: "JP", dir: "ltr", ogLocale: "ja_JP", market: "日本市場向けEC・カタログ制作チーム" },
-  { code: "ko", slug: "ko", label: "한국어", short: "KR", dir: "ltr", ogLocale: "ko_KR", market: "글로벌 커머스 및 상품 카탈로그 셀러" },
+  { code: "ru", slug: "ru", label: "Русский", short: "RU", dir: "ltr", ogLocale: "ru_RU", market: "Ozon / Wildberries / Яндекс Маркет" },
   { code: "es", slug: "es", label: "Español", short: "ES", dir: "ltr", ogLocale: "es_ES", market: "Equipos de catálogos y comercio internacional" },
+  { code: "pt-BR", slug: "pt-br", label: "Português (BR)", short: "PT-BR", dir: "ltr", ogLocale: "pt_BR", market: "Mercado Livre / Shopee BR / Amazon BR" },
+  { code: "pt-PT", slug: "pt-pt", label: "Português (PT)", short: "PT-PT", dir: "ltr", ogLocale: "pt_PT", market: "Amazon ES & PT / Shopify Europa" },
   { code: "de", slug: "de", label: "Deutsch", short: "DE", dir: "ltr", ogLocale: "de_DE", market: "DACH E-Commerce & Produktkatalog-Teams" },
   { code: "fr", slug: "fr", label: "Français", short: "FR", dir: "ltr", ogLocale: "fr_FR", market: "Équipes catalogue & e-commerce international" },
-  { code: "vi", slug: "vi", label: "Tiếng Việt", short: "VI", dir: "ltr", ogLocale: "vi_VN", market: "Đội ngũ thương mại điện tử & tạo catalog" },
+  { code: "it", slug: "it", label: "Italiano", short: "IT", dir: "ltr", ogLocale: "it_IT", market: "Amazon IT / eBay IT / Shopify Italia" },
+  { code: "pl", slug: "pl", label: "Polski", short: "PL", dir: "ltr", ogLocale: "pl_PL", market: "Allegro / Amazon PL / Erli" },
+  { code: "nl", slug: "nl", label: "Nederlands", short: "NL", dir: "ltr", ogLocale: "nl_NL", market: "Bol.com / Amazon NL / Shopify Benelux" },
+  { code: "tr", slug: "tr", label: "Türkçe", short: "TR", dir: "ltr", ogLocale: "tr_TR", market: "Trendyol / Hepsiburada / Amazon TR" },
+  { code: "ar", slug: "ar", label: "العربية", short: "AR", dir: "rtl", ogLocale: "ar_SA", market: "Amazon SA & AE / Noon / سلة" },
+  { code: "ja", slug: "ja", label: "日本語", short: "JP", dir: "ltr", ogLocale: "ja_JP", market: "日本市場向けEC・カタログ制作チーム" },
+  { code: "ko", slug: "ko", label: "한국어", short: "KR", dir: "ltr", ogLocale: "ko_KR", market: "글로벌 커머스 및 상품 카탈로그 셀러" },
   { code: "th", slug: "th", label: "ภาษาไทย", short: "TH", dir: "ltr", ogLocale: "th_TH", market: "ทีมทำแคตตาล็อกสินค้าและอีคอมเมิร์ซ" },
+  { code: "vi", slug: "vi", label: "Tiếng Việt", short: "VI", dir: "ltr", ogLocale: "vi_VN", market: "Đội ngũ thương mại điện tử & tạo catalog" },
+  { code: "id", slug: "id", label: "Bahasa Indonesia", short: "ID", dir: "ltr", ogLocale: "id_ID", market: "Shopee / Tokopedia / TikTok Shop ID" },
+  { code: "ms", slug: "ms", label: "Bahasa Melayu", short: "MS", dir: "ltr", ogLocale: "ms_MY", market: "Shopee MY / Lazada MY / TikTok Shop" }
 ];
 
 export const TRANSLATIONS = {
   "zh-CN": {
-    title: "小咩商品详情卖点生成器 — 长图OCR、规格整理与多语种商品目录AI效率助手",
-    description: "专为跨境商家与品牌选品团队打造的 AI 生产力工具：支持商品长图 OCR 文字识别、商品规格与外箱参数自动整理、多语种本地化卖点文案生成及结构化商品目录排版导出，免费体验 20 款。",
-    keywords: "小咩商品详情卖点生成器,长图OCR文字识别,商品规格参数整理,多语种卖点文案生成,商品目录排版导出,AI电商效率工具",
+    title: "小咩商品详情卖点生成器 — 全球首创网页插件：自动总结卖点、撰写独家故事与洁净素材整理",
+    description: "全球首创超便捷浏览器网页插件：自动分析并总结网页产品独特卖点，撰写独家品牌故事，协助整理电商图片、视频与参数素材，智能去水印、去敏感词、去品牌词、过滤无关视频，支持 20 个语种纯净输出。",
+    keywords: "小咩商品详情卖点生成器,网页插件,总结产品独特卖点,撰写独家故事,去水印,去敏感词,去品牌词,过滤视频,长图OCR",
     nav: { features: "核心能力", compare: "效率对比", pricing: "SaaS 定价", install: "快速上手", faq: "常见问题", cta: "立即开通体验" },
     hero: {
-      badge: "已上线 · XiaoMie Tools AI 生产力引擎 · 免费体验 20 款",
-      h1: "商品长图识别、规格整理与多语种目录排版，30 秒一站生成",
-      sub: "告别繁琐手工制表与反复核对：内置本地高精度长图 OCR 文字识别、产品尺寸/重量/箱规/价格多规格自动对齐整理、B2B 与 ToC 多语种本地化卖点生成，以及可直接归档导出的标准商品目录文档。",
+      badge: "全球首创 · 浏览器网页插件即开即用 · 免费体验 20 款",
+      h1: "打开网页一键分析独特卖点、撰写独家故事，并自动去水印/去敏感词/过滤视频",
+      sub: "全球首创且极其方便的浏览器网页插件：无需复杂服务器配置，直接在浏览商品页时自动分析并总结产品独特卖点、撰写独家品牌故事，同时协助整理电商高清图片、视频与规格参数素材——自动去水印、去敏感词、去品牌词并过滤无关视频。",
       ctaPrimary: "查看 SaaS 定价与开通",
       ctaSecondary: "了解 6 大核心能力",
-      trust: ["本地长图 OCR 引擎，运行流畅不卡顿", "支持中/英等 10 种语种纯净目录排版输出", "付款后通过 api.xiaomie.tools 邮箱账号自动即时开通"]
+      trust: ["全球首创浏览器网页插件，打开即用非常方便", "自动去水印、去敏感词、去品牌词、过滤无关视频", "支持 20 个语种纯净输出 · api.xiaomie.tools 即时开通"]
     },
     stats: [
-      { num: "20 款", label: "新账号免费体验额度" },
-      { num: "全维对齐", label: "尺寸·重量·箱规·价格联动整理" },
-      { num: "0 卡顿", label: "长图 OCR 本地高精度文字识别" },
-      { num: "100% 纯净", label: "多语种本地化卖点无混杂" }
+      { num: "20 款", label: "新账号免费全功能体验" },
+      { num: "4 重净化", label: "去水印·去敏感词·去品牌词·滤视频" },
+      { num: "全球首创", label: "网页插件一键总结卖点与故事" },
+      { num: "20 语种", label: "单语种纯净输出绝不混杂" }
     ],
-    featuresTitle: "为什么商家团队都使用「小咩商品详情卖点生成器」？",
-    featuresSub: "传统手工整理需要逐张看图手打规格与翻译文案，现在一步完成「长图 OCR 识字 + 规格参数对齐 + 多语种卖点写作 + 目录排版导出」。",
+    featuresTitle: "为什么专业商家都在用「小咩商品详情卖点生成器」？",
+    featuresSub: "传统方式需要人工翻看网页、手打参数、自己写故事还要逐张修水印删敏感词；现在一个浏览器网页插件全自动搞定。",
     features: [
-      { icon: "🔍", title: "商品长图 OCR 文字识别", desc: "内置本地 WASM SIMD 离线 OCR 引擎，精准识别超长详情图中的材质、容量、尺寸表、电压功率及包装文字，直接转化为可编辑参数。" },
-      { icon: "📦", title: "多规格尺寸·重量·箱规自动对齐整理", desc: "智能关联产品尺寸、单件重量、容量、每箱数量、外箱毛净重与立方数，多规格商品自动分组匹配，告别数据错位。" },
-      { icon: "💡", title: "多语种本地化卖点与真实案例文案", desc: "一键切换 B2B 外贸批发与 ToC 真实种草风格，输出纯正单一语种卖点与服务细节案例，绝不出现中英混杂。" },
-      { icon: "🗂️", title: "结构化商品目录一键排版导出", desc: "自动区分产品主图、SKU 规格图、详情图与说明文档，按统一编号目录一键归档导出，可直接用于内部汇报与上架审核。" },
-      { icon: "🤖", title: "智能过滤冗余徽标与低质图标", desc: "自动识别并剔除微标、空白占位线框图与无关营销角标，确保商品目录画面干净整洁、专业度一致。" },
-      { icon: "🔐", title: "支持 BYOK 自填 API Key 与邮箱账本", desc: "通过 api.xiaomie.tools 邮箱验证码即可管理权限；升级套餐后开放自定义 API Key 设置，成本透明可控。" }
+      { icon: "🌐", title: "全球首创网页插件 · 浏览器内一键即用", desc: "无需部署服务器或切换多个软件，Chrome / Edge 浏览商品网页时点开插件即可运行，操作极其方便顺滑。" },
+      { icon: "💡", title: "自动分析总结产品独特卖点 & 撰写独家故事", desc: "深度理解网页商品结构与参数细节，自动提炼差异化核心卖点，并一键撰写 B2B 外贸或 ToC 种草独家品牌故事。" },
+      { icon: "🧹", title: "智能去水印 · 去敏感词 · 去品牌词", desc: "自动识别并清除杂乱水印角标、平台违禁敏感词及第三方品牌词，大幅降低上架违规与侵权风险。" },
+      { icon: "🎬", title: "协助整理电商图片/视频/参数 & 过滤无关视频", desc: "自动区分主图、SKU 图、详情长图与规格参数表，并智能过滤无关广告视频，留下的全是可以直用的干净素材。" },
+      { icon: "🔍", title: "本地长图 OCR 识字 + 多规格参数对齐", desc: "内置本地高精度 WASM OCR 引擎，静默解析超长详情图文字，自动对齐产品尺寸、单重、装箱数与外箱毛净重。" },
+      { icon: "🔐", title: "20 语种纯净输出 & 统一会员账号 (BYOK)", desc: "严格保持单一语种输出（支持 20 个核心出海语种），通过 api.xiaomie.tools 统一管理全系列权益，支持自填 API Key。" }
     ],
-    compareTitle: "传统手工整理 vs 小咩商品详情卖点生成器",
-    compareHeaders: ["效率环节", "传统人工整理制表", "小咩商品详情卖点生成器"],
+    compareTitle: "传统手工整理 vs 小咩商品详情卖点生成器（网页插件）",
+    compareHeaders: ["效率环节", "传统人工整理方式", "小咩网页插件（全球首创）"],
     compareRows: [
-      ["长图里的规格文字", "人工肉眼对照长图手敲，极易错漏", "本地长图 OCR 自动识别提取文本"],
-      ["多规格参数与箱规", "尺寸、单重、箱规经常错位混乱", "多规格一一对齐联动适配整理"],
-      ["目录配图质检筛选", "导出后逐张手动排查无用图标", "像素识别 + OCR 过滤，保留清晰产品图"],
-      ["多语种卖点与故事", "另开多个工具翻译复制拼接", "内置 B2B/ToC 多语种卖点排版一键导出"],
-      ["目录输出语言纯净度", "中英混杂，交付前需二次校对", "严格单语种纯净输出，直接交付"]
+      ["卖点与品牌故事", "人工通读网页再自己苦思冥想撰写", "自动分析网页产品独特卖点并撰写独家故事"],
+      ["水印·敏感词·品牌词", "逐张修图去水印，逐行排查敏感词与品牌词", "自动去水印、去敏感词、去品牌词"],
+      ["图片·视频·参数素材", "手动保存杂乱图片，逐个辨别广告视频", "协助整理高清图/参数，智能过滤无关视频"],
+      ["长图里的规格文字", "肉眼对照长图手敲，极易错漏", "本地长图 OCR 自动识别并对齐规格参数"],
+      ["多语种输出纯净度", "中英混杂，交付前需二次校对", "20 个语种严格单一语言纯净输出"]
     ],
     pricingTitle: "透明 SaaS 定价 · 付款后即时开通",
     pricingSub: "支持 $9–$99 月付/年付 SaaS 订阅及点数包；付款后通过 api.xiaomie.tools 邮箱账号自动即时开通，无隐藏费用。",
@@ -642,6 +654,8 @@ export const TRANSLATIONS = {
   }
 };
 
+Object.assign(TRANSLATIONS, EXTRA_10_TRANSLATIONS);
+
 export const PAYMENTS_BY_LANG = {
   "zh-CN": {
     title: "全球 SaaS 收款与即时自动开通",
@@ -691,8 +705,8 @@ export const PAYMENTS_BY_LANG = {
   }
 };
 
-for (const code of ["zh-TW", "ja", "ko", "es", "de", "fr", "vi", "th"]) {
-  if (!PAYMENTS_BY_LANG[code]) {
-    PAYMENTS_BY_LANG[code] = PAYMENTS_BY_LANG[code === "zh-TW" ? "zh-CN" : "en"];
+for (const l of LANGUAGES) {
+  if (!PAYMENTS_BY_LANG[l.code]) {
+    PAYMENTS_BY_LANG[l.code] = PAYMENTS_BY_LANG[l.code === "zh-TW" ? "zh-CN" : "en"];
   }
 }
