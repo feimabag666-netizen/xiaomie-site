@@ -9,7 +9,7 @@ export const CORS_HEADERS = {
 export const APP_REGISTRY = {
   catalog: {
     appId: "catalog",
-    nameZh: "小咩商品目录卖点生成器",
+    nameZh: "小咩商品详情卖点生成器",
     nameEn: "Xiaomie Product Catalog & Selling Point Generator",
     fromName: "XiaoMie Tools",
     homeUrl: "https://xiaomie.tools/catalog/",

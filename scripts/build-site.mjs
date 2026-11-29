@@ -183,11 +183,11 @@ function buildHubHtml(isEn) {
     : "小咩魔法系列软件 (XiaoMie Tools) — 跨境电商 AI 视频、商品目录整理与图片翻译套件";
   const description = isEn
     ? "XiaoMie Tools builds AI productivity software for global e-commerce sellers: Xiaomie Carousel Video Studio, Xiaomie Product Catalog & Selling Point Generator, and Xiaomie Magic Image Translator (Coming Soon). Instant api.xiaomie.tools activation and 14-day refund policy."
-    : "XiaoMie Tools（小咩魔法系列软件）面向跨境电商卖家打造合规 AI 生产力工具矩阵：小咩魔法轮播视频（已上线）、小咩商品目录卖点生成器（已上线）与小咩魔法图片翻译（即将上线）。付款后通过 api.xiaomie.tools 邮箱账号自动即时开通。";
+    : "XiaoMie Tools（小咩魔法系列软件）面向跨境电商卖家打造合规 AI 生产力工具矩阵：小咩魔法轮播视频（已上线）、小咩商品详情卖点生成器（已上线）与小咩魔法图片翻译（即将上线）。付款后通过 api.xiaomie.tools 邮箱账号自动即时开通。";
 
   const hubExtraLinks = isEn
     ? `<a href="/">🇨🇳 简体中文</a><a href="/carousel/en/">Carousel Studio</a><a href="/catalog/en/">Catalog Generator</a>`
-    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/catalog/">商品目录卖点生成器</a>`;
+    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/catalog/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="site">
@@ -294,8 +294,8 @@ function buildHubHtml(isEn) {
             <div>
               <span class="status-badge live">● ${isEn ? "Live · Ready Now" : "已上线 / Live"}</span>
               <div class="feature-icon">📑</div>
-              <h3>${isEn ? "Xiaomie Product Catalog &amp; Selling Point Generator" : "小咩商品目录卖点生成器"}</h3>
-              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px">${isEn ? "小咩商品目录卖点生成器" : "Xiaomie Product Catalog & Selling Point Generator"}</p>
+              <h3>${isEn ? "Xiaomie Product Catalog &amp; Selling Point Generator" : "小咩商品详情卖点生成器"}</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px">${isEn ? "小咩商品详情卖点生成器" : "Xiaomie Product Catalog & Selling Point Generator"}</p>
               <p>${isEn
                 ? "AI efficiency assistant for long-image OCR text recognition, automated product specification structuring, localized multi-language selling-point copywriting, and clean catalog export."
                 : "支持商品长图 OCR 文字识别、商品规格参数自动整理、多语种本地化卖点文案生成与商品目录排版导出的 AI 效率助手。"}</p>
@@ -491,7 +491,7 @@ function buildCarouselHtml(isEn) {
 
   const extraLinks = isEn
     ? `<a href="/">XiaoMie Hub</a><a href="/carousel/">🇨🇳 中文版</a><a href="/catalog/en/">Catalog Generator</a>`
-    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/catalog/">商品目录卖点生成器</a>`;
+    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/catalog/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="carousel">
@@ -631,7 +631,7 @@ function buildCatalogJsonLd(lang, t) {
       {
         "@type": "SoftwareApplication",
         name: lang.code.startsWith("zh")
-          ? "小咩商品目录卖点生成器"
+          ? "小咩商品详情卖点生成器"
           : "Xiaomie Product Catalog & Selling Point Generator",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Windows 10/11, macOS, Web",
@@ -778,7 +778,7 @@ ${hreflangs}
     <div class="container header-inner">
       <a class="brand" href="${isZh ? "/" : "/en/"}">
         <img src="/assets/cat-logo.jpg" alt="XiaoMie Tools Logo" width="38" height="38" />
-        <span>${escapeHtml(isZh ? "小咩商品目录卖点生成器" : "Xiaomie Catalog & Copy Generator")}</span>
+        <span>${escapeHtml(isZh ? "小咩商品详情卖点生成器" : "Xiaomie Catalog & Copy Generator")}</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="${isZh ? "/" : "/en/"}">${escapeHtml(isZh ? "系列总官网" : "Suite Hub")}</a>
@@ -966,7 +966,7 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Online AI workspace that turns product photos into 30+ language native voiceover videos and SRT subtitles.
    - Plans: $19/mo Starter, $69 100-Credit Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
-2. Xiaomie Product Catalog & Selling Point Generator (小咩商品目录卖点生成器) — Live
+2. Xiaomie Product Catalog & Selling Point Generator (小咩商品详情卖点生成器) — Live
    - URL: https://xiaomie.tools/catalog/
    - AI productivity software for long-image OCR text recognition, automated product specification structuring, multi-language localized selling-point copywriting, and catalog layout export.
    - Plans: $9/mo Starter, $69 100-Item Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.

@@ -1,5 +1,5 @@
-﻿export const SITE_BASE_URL = "https://xiaomie.tools/catalog";
-export const STUDIO_BASE_URL = "https://catalog.xiaomie.tools";
+export const SITE_BASE_URL = "https://xiaomie.tools/catalog";
+export const STUDIO_BASE_URL = "https://xiaomie.tools/collector";
 export const API_BASE_URL = "https://api.xiaomie.tools";
 
 export const LANGUAGES = [
@@ -17,9 +17,9 @@ export const LANGUAGES = [
 
 export const TRANSLATIONS = {
   "zh-CN": {
-    title: "小咩商品目录卖点生成器 — 长图OCR、规格整理与多语种商品目录AI效率助手",
+    title: "小咩商品详情卖点生成器 — 长图OCR、规格整理与多语种商品目录AI效率助手",
     description: "专为跨境商家与品牌选品团队打造的 AI 生产力工具：支持商品长图 OCR 文字识别、商品规格与外箱参数自动整理、多语种本地化卖点文案生成及结构化商品目录排版导出，免费体验 20 款。",
-    keywords: "小咩商品目录卖点生成器,长图OCR文字识别,商品规格参数整理,多语种卖点文案生成,商品目录排版导出,AI电商效率工具",
+    keywords: "小咩商品详情卖点生成器,长图OCR文字识别,商品规格参数整理,多语种卖点文案生成,商品目录排版导出,AI电商效率工具",
     nav: { features: "核心能力", compare: "效率对比", pricing: "SaaS 定价", install: "快速上手", faq: "常见问题", cta: "立即开通体验" },
     hero: {
       badge: "已上线 · XiaoMie Tools AI 生产力引擎 · 免费体验 20 款",
@@ -35,7 +35,7 @@ export const TRANSLATIONS = {
       { num: "0 卡顿", label: "长图 OCR 本地高精度文字识别" },
       { num: "100% 纯净", label: "多语种本地化卖点无混杂" }
     ],
-    featuresTitle: "为什么商家团队都使用「小咩商品目录卖点生成器」？",
+    featuresTitle: "为什么商家团队都使用「小咩商品详情卖点生成器」？",
     featuresSub: "传统手工整理需要逐张看图手打规格与翻译文案，现在一步完成「长图 OCR 识字 + 规格参数对齐 + 多语种卖点写作 + 目录排版导出」。",
     features: [
       { icon: "🔍", title: "商品长图 OCR 文字识别", desc: "内置本地 WASM SIMD 离线 OCR 引擎，精准识别超长详情图中的材质、容量、尺寸表、电压功率及包装文字，直接转化为可编辑参数。" },
@@ -45,8 +45,8 @@ export const TRANSLATIONS = {
       { icon: "🤖", title: "智能过滤冗余徽标与低质图标", desc: "自动识别并剔除微标、空白占位线框图与无关营销角标，确保商品目录画面干净整洁、专业度一致。" },
       { icon: "🔐", title: "支持 BYOK 自填 API Key 与邮箱账本", desc: "通过 api.xiaomie.tools 邮箱验证码即可管理权限；升级套餐后开放自定义 API Key 设置，成本透明可控。" }
     ],
-    compareTitle: "传统手工整理 vs 小咩商品目录卖点生成器",
-    compareHeaders: ["效率环节", "传统人工整理制表", "小咩商品目录卖点生成器"],
+    compareTitle: "传统手工整理 vs 小咩商品详情卖点生成器",
+    compareHeaders: ["效率环节", "传统人工整理制表", "小咩商品详情卖点生成器"],
     compareRows: [
       ["长图里的规格文字", "人工肉眼对照长图手敲，极易错漏", "本地长图 OCR 自动识别提取文本"],
       ["多规格参数与箱规", "尺寸、单重、箱规经常错位混乱", "多规格一一对齐联动适配整理"],
@@ -100,7 +100,7 @@ export const TRANSLATIONS = {
     ],
     faqTitle: "常见问题与使用说明 (FAQ)",
     faqs: [
-      { q: "「小咩商品目录卖点生成器」主要解决什么问题？", a: "专注于电商商品资料处理自动化：通过本地长图 OCR 识别图片里的规格文字、把杂乱的尺寸/单重/箱规/价格参数整理成结构化表格，并一键生成地道的多语种卖点文案与产品目录。" },
+      { q: "「小咩商品详情卖点生成器」主要解决什么问题？", a: "专注于电商商品资料处理自动化：通过本地长图 OCR 识别图片里的规格文字、把杂乱的尺寸/单重/箱规/价格参数整理成结构化表格，并一键生成地道的多语种卖点文案与产品目录。" },
       { q: "付款后如何开通使用权限？", a: "采用国际 SaaS 自动发卡体系，付款完成后权益会自动绑定到您的邮箱账号（api.xiaomie.tools），在工作台输入同一邮箱验证码登录即可立即生效。" },
       { q: "是否支持退款保障？", a: "支持。我们提供标准 14 天退款政策（14-day refund policy），如有任何问题请随时联系官方唯一客服邮箱 info@xiaomie.tools。" }
     ],
@@ -108,9 +108,9 @@ export const TRANSLATIONS = {
   },
 
   "zh-TW": {
-    title: "小咩商品目錄賣點生成器 — 長圖OCR、規格整理與多語種目錄 AI 效率助手",
+    title: "小咩商品詳情賣點生成器 — 長圖OCR、規格整理與多語種目錄 AI 效率助手",
     description: "專為電商賣家與選品團隊打造的 AI 效率工具：商品長圖 OCR 文字辨識、產品規格與外箱參數自動對齊整理、多語種在地化賣點文案生成與目錄排版匯出。",
-    keywords: "小咩商品目錄賣點生成器,長圖OCR,商品規格整理,多語種賣點文案,商品目錄排版匯出,AI電商工具",
+    keywords: "小咩商品詳情賣點生成器,長圖OCR,商品規格整理,多語種賣點文案,商品目錄排版匯出,AI電商工具",
     nav: { features: "核心功能", compare: "效率對比", pricing: "SaaS 定價", install: "使用步驟", faq: "常見問題", cta: "立即開通" },
     hero: {
       badge: "已上線 · XiaoMie Tools AI 生產力引擎 · 免費體驗 20 款",
@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
       { num: "0 卡頓", label: "本地 WASM SIMD 長圖 OCR" },
       { num: "純淨輸出", label: "多語種文案絕不混雜" }
     ],
-    featuresTitle: "為什麼專業電商團隊選擇「小咩商品目錄賣點生成器」？",
+    featuresTitle: "為什麼專業電商團隊選擇「小咩商品詳情賣點生成器」？",
     featuresSub: "一次完成「長圖 OCR 識字 + 多規格參數對齊 + 在地化賣點寫作 + 商品目錄排版匯出」。",
     features: [
       { icon: "🔍", title: "商品長圖 OCR 文字識別", desc: "內建 Tesseract WASM SIMD 本地離線引擎，將長圖中的材質、尺寸與規格表精準轉為文字參數。" },
@@ -136,8 +136,8 @@ export const TRANSLATIONS = {
       { icon: "🤖", title: "智慧過濾冗餘角標與雜圖", desc: "自動辨識並剔除無關圖示與空白佔位線框圖，維持商品目錄畫面一致專業。" },
       { icon: "🔐", title: "支援 BYOK 與統一信箱權益中心", desc: "透過 api.xiaomie.tools 帳號體系管理授權，支援填入自有 API Key，成本清晰可控。" }
     ],
-    compareTitle: "傳統手工製表 vs 小咩商品目錄賣點生成器",
-    compareHeaders: ["比較項目", "傳統人工製表", "小咩商品目錄賣點生成器"],
+    compareTitle: "傳統手工製表 vs 小咩商品詳情賣點生成器",
+    compareHeaders: ["比較項目", "傳統人工製表", "小咩商品詳情賣點生成器"],
     compareRows: [
       ["長圖內的規格文字", "人工查看並手動輸入", "本地 WASM OCR 自動辨識轉換"],
       ["多規格尺寸與箱規", "容易錯位或遺漏", "多規格一一對齊聯動整理"],
