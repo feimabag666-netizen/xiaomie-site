@@ -9,6 +9,7 @@ import {
   STUDIO_BASE_URL,
   TRANSLATIONS,
 } from "./catalog-i18n-data.mjs";
+import { LOCALE_PROFILES_20 } from "./catalog-i18n-locales20.mjs";
 import { buildPrivacyHtml, buildRefundHtml, buildTermsHtml } from "./legal-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -624,19 +625,20 @@ function buildCarouselHtml(isEn) {
 </html>`;
 }
 
-function renderBeforeAfterShowcase(isZh) {
+function renderBeforeAfterShowcase(isZh, profile = null) {
+  const b = (profile && profile.ba) || (isZh ? LOCALE_PROFILES_20["zh-CN"].ba : LOCALE_PROFILES_20["en"].ba);
   return `
-    <div style="margin-top:42px">
+    <div style="margin-top:24px">
       <div class="section-head" style="margin-bottom:18px">
-        <h2>${isZh ? "实战净化对比图：一眼看懂网页插件有多强" : "Before &amp; After Visual Comparison: Clean Media &amp; Compliant Copy"}</h2>
-        <p>${isZh
+        <h2>${escapeHtml(isZh ? "实战净化对比图：一眼看懂网页插件有多强" : "Before & After Visual Comparison")}</h2>
+        <p>${escapeHtml(isZh
           ? "自动分析网页产品独特卖点并撰写独家故事的同时，智能清除公司水印、产地水印、敏感词、品牌词并过滤无关视频。"
-          : "Automatically strips company watermarks, origin stamps, sensitive/brand terms, and irrelevant videos while extracting USPs and writing your brand story."}</p>
+          : (profile?.marketSub || "Automatically strips company watermarks, origin stamps, sensitive/brand terms, and irrelevant videos while extracting USPs and writing your brand story."))}</p>
       </div>
       <div class="ba-grid">
         <article class="ba-card">
-          <h3>1. ${isZh ? "带公司水印 / 店铺角标 → 自动去除" : "Company Watermark Removal"}</h3>
-          <p>${isZh ? "自动识别图片角落的企业名称、店铺 Logo 与防盗水印，输出洁净可上架主图。" : "Detects and removes seller logos and corporate corner watermarks for clean product photos."}</p>
+          <h3>${escapeHtml(b.c1Title)}</h3>
+          <p>${escapeHtml(b.c1Desc)}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
@@ -644,10 +646,10 @@ function renderBeforeAfterShowcase(isZh) {
                 <rect width="220" height="130" rx="8" fill="#ffffff"/>
                 <rect x="65" y="22" width="90" height="78" rx="14" fill="#cbd5e1"/>
                 <path d="M85 30 C85 10, 135 10, 135 30" fill="none" stroke="#64748b" stroke-width="5"/>
-                <rect x="8" y="8" width="112" height="22" rx="4" fill="#ef4444" opacity="0.9"/>
-                <text x="14" y="23" font-size="10" font-weight="bold" fill="#fff">${isZh ? "XX商贸公司·盗图必究" : "ABC Trading Co. Ltd"}</text>
-                <rect x="128" y="102" width="84" height="20" rx="4" fill="#ef4444" opacity="0.9"/>
-                <text x="134" y="116" font-size="9.5" font-weight="bold" fill="#fff">${isZh ? "旗舰店专供" : "Official Store"}</text>
+                <rect x="8" y="8" width="128" height="22" rx="4" fill="#ef4444" opacity="0.9"/>
+                <text x="14" y="23" font-size="9.5" font-weight="bold" fill="#fff">${escapeHtml(b.c1Before1)}</text>
+                <rect x="122" y="102" width="90" height="20" rx="4" fill="#ef4444" opacity="0.9"/>
+                <text x="128" y="116" font-size="9.5" font-weight="bold" fill="#fff">${escapeHtml(b.c1Before2)}</text>
               </svg>
             </div>
             <div class="ba-pane after">
@@ -656,24 +658,24 @@ function renderBeforeAfterShowcase(isZh) {
                 <rect width="220" height="130" rx="8" fill="#ffffff"/>
                 <rect x="65" y="22" width="90" height="78" rx="14" fill="#0ea5e9" opacity="0.22" stroke="#0284c7" stroke-width="2"/>
                 <path d="M85 30 C85 10, 135 10, 135 30" fill="none" stroke="#0284c7" stroke-width="5"/>
-                <rect x="134" y="102" width="78" height="20" rx="10" fill="#16a34a"/>
-                <text x="145" y="116" font-size="9.5" font-weight="bold" fill="#fff">${isZh ? "✓ 洁净主图" : "✓ Clean Photo"}</text>
+                <rect x="122" y="102" width="90" height="20" rx="10" fill="#16a34a"/>
+                <text x="130" y="116" font-size="9.5" font-weight="bold" fill="#fff">${escapeHtml(b.c1After)}</text>
               </svg>
             </div>
           </div>
         </article>
 
         <article class="ba-card">
-          <h3>2. ${isZh ? "带产地 / 工厂直发水印 → 自动去除" : "Origin &amp; Factory Stamp Removal"}</h3>
-          <p>${isZh ? "自动清除“义乌直发 / 工厂货源 / 产地大字”等水印，守护海外独立站品牌调性。" : "Eliminates factory-direct and origin badges so visuals fit global DTC branding."}</p>
+          <h3>${escapeHtml(b.c2Title)}</h3>
+          <p>${escapeHtml(b.c2Desc)}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#ffffff"/>
                 <rect x="76" y="18" width="68" height="90" rx="12" fill="#cbd5e1"/>
-                <rect x="18" y="46" width="184" height="24" rx="4" fill="#dc2626" opacity="0.88"/>
-                <text x="28" y="62" font-size="10.5" font-weight="bold" fill="#fff">${isZh ? "⚠ 义乌工厂直发 · 产地批发货源" : "⚠ Factory Direct · Origin Stamp"}</text>
+                <rect x="14" y="46" width="192" height="24" rx="4" fill="#dc2626" opacity="0.88"/>
+                <text x="22" y="62" font-size="9.5" font-weight="bold" fill="#fff">${escapeHtml(b.c2Before)}</text>
               </svg>
             </div>
             <div class="ba-pane after">
@@ -681,26 +683,26 @@ function renderBeforeAfterShowcase(isZh) {
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#ffffff"/>
                 <rect x="76" y="18" width="68" height="90" rx="12" fill="#10b981" opacity="0.22" stroke="#059669" stroke-width="2"/>
-                <rect x="128" y="102" width="84" height="20" rx="10" fill="#16a34a"/>
-                <text x="138" y="116" font-size="9.5" font-weight="bold" fill="#fff">${isZh ? "✓ 无产地杂标" : "✓ Brand-Ready"}</text>
+                <rect x="120" y="102" width="92" height="20" rx="10" fill="#16a34a"/>
+                <text x="128" y="116" font-size="9.5" font-weight="bold" fill="#fff">${escapeHtml(b.c2After)}</text>
               </svg>
             </div>
           </div>
         </article>
 
         <article class="ba-card">
-          <h3>3. ${isZh ? "敏感词 &amp; 品牌词 → 智能净化重写" : "Sensitive &amp; Brand Word Cleanup"}</h3>
-          <p>${isZh ? "自动识别并剔除违禁极限词与第三方品牌词，结合产品参数重写合规独家故事。" : "Strips prohibited claims and third-party brand names, rewriting compliant USPs &amp; stories."}</p>
+          <h3>${escapeHtml(b.c3Title)}</h3>
+          <p>${escapeHtml(b.c3Desc)}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#fff"/>
                 <rect x="10" y="14" width="200" height="26" rx="5" fill="#fee2e2" stroke="#ef4444"/>
-                <text x="18" y="31" font-size="10" font-weight="bold" fill="#991b1b">${isZh ? "✕ 全网第一 / 医疗级效果" : "✕ #1 Best / Medical Grade"}</text>
+                <text x="16" y="31" font-size="9.2" font-weight="bold" fill="#991b1b">${escapeHtml(b.c3Before1)}</text>
                 <rect x="10" y="50" width="200" height="26" rx="5" fill="#fee2e2" stroke="#ef4444"/>
-                <text x="18" y="67" font-size="10" font-weight="bold" fill="#991b1b">${isZh ? "✕ 某大牌同款 / 平替" : "✕ Brand-X Dupe / Copy"}</text>
-                <text x="14" y="106" font-size="9.5" fill="#b91c1c">${isZh ? "极易触发平台下架/侵权" : "High risk of listing suspension"}</text>
+                <text x="16" y="67" font-size="9.2" font-weight="bold" fill="#991b1b">${escapeHtml(b.c3Before2)}</text>
+                <text x="14" y="106" font-size="9" fill="#b91c1c">${escapeHtml(b.c3BeforeSub)}</text>
               </svg>
             </div>
             <div class="ba-pane after">
@@ -708,29 +710,29 @@ function renderBeforeAfterShowcase(isZh) {
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#fff"/>
                 <rect x="10" y="14" width="200" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-                <text x="18" y="31" font-size="10" font-weight="bold" fill="#166534">${isZh ? "✓ 轻量防水 · 24H 长效保温" : "✓ Lightweight &amp; 24H Insulated"}</text>
+                <text x="16" y="31" font-size="9.2" font-weight="bold" fill="#166534">${escapeHtml(b.c3After1)}</text>
                 <rect x="10" y="50" width="200" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-                <text x="18" y="67" font-size="10" font-weight="bold" fill="#166534">${isZh ? "✓ 独家卖点 + 原创品牌故事" : "✓ Unique USPs + Brand Story"}</text>
-                <text x="14" y="106" font-size="9.5" fill="#15803d">${isZh ? "合规安全 · 高转化表达" : "100% Compliant &amp; High-Converting"}</text>
+                <text x="16" y="67" font-size="9.2" font-weight="bold" fill="#166534">${escapeHtml(b.c3After2)}</text>
+                <text x="14" y="106" font-size="9" fill="#15803d">${escapeHtml(b.c3AfterSub)}</text>
               </svg>
             </div>
           </div>
         </article>
 
         <article class="ba-card">
-          <h3>4. ${isZh ? "公司介绍视频 / 中文视频 → 智能过滤" : "Irrelevant &amp; Chinese Video Filtering"}</h3>
-          <p>${isZh ? "自动过滤掉工厂企业宣传片、中文口播讲解视频，精准保留纯净产品演示视频。" : "Automatically filters out factory intro clips and Chinese voiceover videos, keeping clean product demos."}</p>
+          <h3>${escapeHtml(b.c4Title)}</h3>
+          <p>${escapeHtml(b.c4Desc)}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#fff"/>
                 <rect x="10" y="12" width="200" height="28" rx="6" fill="#fee2e2"/>
-                <text x="18" y="30" font-size="9.5" font-weight="bold" fill="#991b1b">🎬 ${isZh ? "✕ 工厂实力宣传片 (60s)" : "✕ Factory Intro Video (60s)"}</text>
+                <text x="16" y="30" font-size="9" font-weight="bold" fill="#991b1b">🎬 ${escapeHtml(b.c4V1)}</text>
                 <rect x="10" y="48" width="200" height="28" rx="6" fill="#fee2e2"/>
-                <text x="18" y="66" font-size="9.5" font-weight="bold" fill="#991b1b">🎬 ${isZh ? "✕ 中文主播口播介绍" : "✕ Chinese Voiceover Clip"}</text>
+                <text x="16" y="66" font-size="9" font-weight="bold" fill="#991b1b">🎬 ${escapeHtml(b.c4V2)}</text>
                 <rect x="10" y="84" width="200" height="28" rx="6" fill="#e0f2fe"/>
-                <text x="18" y="102" font-size="9.5" font-weight="bold" fill="#0369a1">🎬 ${isZh ? "✓ 纯产品细节演示" : "✓ Pure Product Demo"}</text>
+                <text x="16" y="102" font-size="9" font-weight="bold" fill="#0369a1">🎬 ${escapeHtml(b.c4V3)}</text>
               </svg>
             </div>
             <div class="ba-pane after">
@@ -738,15 +740,37 @@ function renderBeforeAfterShowcase(isZh) {
               <svg class="ba-svg" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
                 <rect width="220" height="130" rx="8" fill="#fff"/>
                 <rect x="10" y="28" width="200" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-                <text x="20" y="49" font-size="10.5" font-weight="bold" fill="#166534">🎬 ${isZh ? "✓ 仅留纯净产品演示视频" : "✓ Clean Product Demo Kept"}</text>
-                <text x="20" y="65" font-size="9" fill="#15803d">${isZh ? "宣传片与中文讲解已自动过滤" : "Intro &amp; CN-audio clips filtered"}</text>
-                <text x="14" y="104" font-size="9.5" fill="#15803d">${isZh ? "直接用于海外站 / 轮播视频" : "Ready for global listings"}</text>
+                <text x="18" y="49" font-size="9.8" font-weight="bold" fill="#166534">🎬 ${escapeHtml(b.c4After1)}</text>
+                <text x="18" y="65" font-size="8.8" fill="#15803d">${escapeHtml(b.c4After2)}</text>
+                <text x="14" y="104" font-size="9" fill="#15803d">${escapeHtml(b.c4AfterSub)}</text>
               </svg>
             </div>
           </div>
         </article>
       </div>
     </div>`;
+}
+
+function renderMarketPlaybook(profile) {
+  if (!profile) return "";
+  return `
+    <section class="section" id="market">
+      <div class="container">
+        <div class="market-playbook">
+          <div class="section-head" style="text-align:start;margin-bottom:14px">
+            <h2>${escapeHtml(profile.marketTitle)}</h2>
+            <p>${escapeHtml(profile.marketSub)}</p>
+          </div>
+          <div class="market-platforms">
+            ${profile.platforms.map((p) => `<span class="market-pill">🛍️ ${escapeHtml(p)}</span>`).join("")}
+          </div>
+          <div class="market-case-box">
+            <h4>📌 ${escapeHtml(profile.caseStudy.title)}</h4>
+            <p>${escapeHtml(profile.caseStudy.desc)}</p>
+          </div>
+        </div>
+      </div>
+    </section>`;
 }
 
 function buildCatalogJsonLd(lang, t) {
@@ -873,12 +897,109 @@ function renderCatalogHtml(lang, t) {
     .join("");
 
   const pay = PAYMENTS_BY_LANG[lang.code] || PAYMENTS_BY_LANG.en;
+  const profile = LOCALE_PROFILES_20[lang.code] || LOCALE_PROFILES_20["en"];
   const catalogLangLinks = LANGUAGES.map(
     (l) => `<a href="${l.slug ? `/catalog/${l.slug}/` : `/catalog/`}">${escapeHtml(l.short)}</a>`
   ).join("");
 
+  const sectionBlocks = {
+    features: `
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(t.featuresTitle)}</h2>
+          <p>${escapeHtml(t.featuresSub)}</p>
+        </div>
+        <div class="features-grid">${featuresHtml}</div>
+      </div>
+    </section>`,
+    ba: `
+    <section class="section" id="visual-compare">
+      <div class="container">
+        ${renderBeforeAfterShowcase(isZh, profile)}
+      </div>
+    </section>`,
+    market: renderMarketPlaybook(profile),
+    compare: `
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(t.compareTitle)}</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>${t.compareHeaders.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>${compareRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>`,
+    pricing: `
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(t.pricingTitle)}</h2>
+          <p>${escapeHtml(t.pricingSub)}</p>
+        </div>
+        <div class="pricing-grid">${pricingHtml}</div>
+      </div>
+    </section>`,
+    install: `
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(t.installTitle)}</h2>
+        </div>
+        <div class="steps-grid">${installHtml}</div>
+      </div>
+    </section>`,
+    faq: `
+    <section class="section section-alt" id="checkout-methods">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(pay.title)}</h2>
+          <p>${escapeHtml(pay.sub)}</p>
+        </div>
+        <div class="payment-grid">
+          <div class="pay-card active">
+            <span class="pay-badge live">${escapeHtml(pay.globalCard.badge)}</span>
+            <h3>${escapeHtml(pay.globalCard.name)}</h3>
+            <p>${escapeHtml(pay.globalCard.desc)}</p>
+            <p style="font-size:0.84rem;color:var(--muted)">${escapeHtml(pay.globalCard.note)}</p>
+            <button type="button" class="btn btn-primary btn-sm" data-open-checkout data-plan="pack100">${escapeHtml(pay.globalCard.cta)}</button>
+          </div>
+          <div class="pay-card">
+            <span class="pay-badge soon">${escapeHtml(pay.wechat.badge)}</span>
+            <h3>${escapeHtml(pay.wechat.name)}</h3>
+            <p>${escapeHtml(pay.wechat.desc)}</p>
+            <small style="color:var(--muted)">${escapeHtml(pay.wechat.status)}</small>
+          </div>
+          <div class="pay-card">
+            <span class="pay-badge soon">${escapeHtml(pay.alipay.badge)}</span>
+            <h3>${escapeHtml(pay.alipay.name)}</h3>
+            <p>${escapeHtml(pay.alipay.desc)}</p>
+            <small style="color:var(--muted)">${escapeHtml(pay.alipay.status)}</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>${escapeHtml(t.faqTitle)}</h2>
+        </div>
+        <div class="faq-list">${faqsHtml}</div>
+      </div>
+    </section>`,
+  };
+  const orderedSectionsHtml = (profile.layoutOrder || ["features", "ba", "market", "compare", "pricing", "install", "faq"])
+    .map((key) => sectionBlocks[key] || "")
+    .join("\n");
+
   return `<!doctype html>
-<html lang="${lang.code}" dir="${lang.dir}" data-app-id="catalog">
+<html lang="${lang.code}" dir="${lang.dir}" data-app-id="catalog" data-theme="${escapeHtml(profile.theme)}" style="--primary:${escapeHtml(profile.accent)}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -952,91 +1073,7 @@ ${hreflangs}
     <section class="stats-bar">
       <div class="container stats-grid">${statsHtml}</div>
     </section>
-
-    <section class="section section-alt" id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(t.featuresTitle)}</h2>
-          <p>${escapeHtml(t.featuresSub)}</p>
-        </div>
-        <div class="features-grid">${featuresHtml}</div>
-        ${renderBeforeAfterShowcase(isZh)}
-      </div>
-    </section>
-
-    <section class="section" id="compare">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(t.compareTitle)}</h2>
-        </div>
-        <div class="table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>${t.compareHeaders.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
-            </thead>
-            <tbody>${compareRowsHtml}</tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(t.pricingTitle)}</h2>
-          <p>${escapeHtml(t.pricingSub)}</p>
-        </div>
-        <div class="pricing-grid">${pricingHtml}</div>
-      </div>
-    </section>
-
-    <section class="section" id="install">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(t.installTitle)}</h2>
-        </div>
-        <div class="steps-grid">${installHtml}</div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="checkout-methods">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(pay.title)}</h2>
-          <p>${escapeHtml(pay.sub)}</p>
-        </div>
-        <div class="payment-grid">
-          <div class="pay-card active">
-            <span class="pay-badge live">${escapeHtml(pay.globalCard.badge)}</span>
-            <h3>${escapeHtml(pay.globalCard.name)}</h3>
-            <p>${escapeHtml(pay.globalCard.desc)}</p>
-            <p style="font-size:0.84rem;color:var(--muted)">${escapeHtml(pay.globalCard.note)}</p>
-            <button type="button" class="btn btn-primary btn-sm" data-open-checkout data-plan="pack100">${escapeHtml(pay.globalCard.cta)}</button>
-          </div>
-          <div class="pay-card">
-            <span class="pay-badge soon">${escapeHtml(pay.wechat.badge)}</span>
-            <h3>${escapeHtml(pay.wechat.name)}</h3>
-            <p>${escapeHtml(pay.wechat.desc)}</p>
-            <small style="color:var(--muted)">${escapeHtml(pay.wechat.status)}</small>
-          </div>
-          <div class="pay-card">
-            <span class="pay-badge soon">${escapeHtml(pay.alipay.badge)}</span>
-            <h3>${escapeHtml(pay.alipay.name)}</h3>
-            <p>${escapeHtml(pay.alipay.desc)}</p>
-            <small style="color:var(--muted)">${escapeHtml(pay.alipay.status)}</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <h2>${escapeHtml(t.faqTitle)}</h2>
-        </div>
-        <div class="faq-list">${faqsHtml}</div>
-      </div>
-    </section>
+    ${orderedSectionsHtml}
   </main>
 
   ${renderLegalFooter(isZh, catalogLangLinks)}

@@ -752,3 +752,44 @@ dialog.xm-modal::backdrop { background: rgba(15, 10, 25, 0.55); backdrop-filter:
   display: block;
   border-radius: 8px;
 }
+.market-playbook {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+.market-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.market-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--primary-dark);
+}
+.market-case-box {
+  background: var(--surface-alt);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.market-case-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.market-case-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
