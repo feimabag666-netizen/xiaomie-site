@@ -81,7 +81,7 @@ function renderPlanOptions(appId, isZh) {
         <option value="annual99">年度专业订阅 Annual Pro（$99 / 年）</option>
       `
     : `
-        <option value="monthly9">Catalog & Copy Monthly ($9 / mo)</option>
+        <option value="monthly9">Detail & Copy Monthly ($9 / mo)</option>
         <option value="monthly19">Carousel Video Monthly ($19 / mo)</option>
         <option value="pack100">100-Credit Studio Pack ($69)</option>
         <option value="annual99">Annual Studio Pro ($99 / yr)</option>
@@ -183,12 +183,12 @@ function buildHubHtml(isEn) {
     ? "XiaoMie Tools — AI Product Video, Catalog & Image Productivity SaaS"
     : "小咩魔法系列软件 (XiaoMie Tools) — 跨境电商 AI 视频、商品目录整理与图片翻译套件";
   const description = isEn
-    ? "XiaoMie Tools builds AI productivity software for global e-commerce sellers: Xiaomie Carousel Video Studio, Xiaomie Product Catalog & Selling Point Generator, and Xiaomie Magic Image Translator (Coming Soon). Instant api.xiaomie.tools activation and 14-day refund policy."
+    ? "XiaoMie Tools builds AI productivity software for global e-commerce sellers: Xiaomie Carousel Video Studio, Xiaomie Product Detail & Selling Point Generator, and Xiaomie Magic Image Translator (Coming Soon). Instant api.xiaomie.tools activation and 14-day refund policy."
     : "XiaoMie Tools（小咩魔法系列软件）面向跨境电商卖家打造合规 AI 生产力工具矩阵：小咩魔法轮播视频（已上线）、小咩商品详情卖点生成器（已上线）与小咩魔法图片翻译（即将上线）。付款后通过 api.xiaomie.tools 邮箱账号自动即时开通。";
 
   const hubExtraLinks = isEn
-    ? `<a href="/">🇨🇳 简体中文</a><a href="/carousel/en/">Carousel Studio</a><a href="/catalog/en/">Catalog Generator</a>`
-    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/catalog/">商品详情卖点生成器</a>`;
+    ? `<a href="/">🇨🇳 简体中文</a><a href="/carousel/en/">Carousel Studio</a><a href="/collector/en/">Detail Generator</a>`
+    : `<a href="/en/">🇺🇸 English</a><a href="/carousel/">轮播视频</a><a href="/collector/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="site">
@@ -260,7 +260,7 @@ function buildHubHtml(isEn) {
           </p>
           <div class="hero-card-tags">
             <span class="chip">🎬 Carousel Video (Live)</span>
-            <span class="chip">📑 Catalog &amp; Copy (Live)</span>
+            <span class="chip">📑 Detail &amp; Copy (Live)</span>
             <span class="chip">🖼️ Image Translator (Soon)</span>
           </div>
         </aside>
@@ -295,14 +295,14 @@ function buildHubHtml(isEn) {
             <div>
               <span class="status-badge live">● ${isEn ? "Live · Ready Now" : "已上线 / Live"}</span>
               <div class="feature-icon">📑</div>
-              <h3>${isEn ? "Xiaomie Product Catalog &amp; Selling Point Generator" : "小咩商品详情卖点生成器"}</h3>
-              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px">${isEn ? "小咩商品详情卖点生成器" : "Xiaomie Product Catalog & Selling Point Generator"}</p>
+              <h3>${isEn ? "Xiaomie Product Detail &amp; Selling Point Generator" : "小咩商品详情卖点生成器"}</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px">${isEn ? "小咩商品详情卖点生成器" : "Xiaomie Product Detail & Selling Point Generator"}</p>
               <p>${isEn
                 ? "World-first browser web extension: automatically analyzes product pages, summarizes unique selling points, writes exclusive brand stories, and organizes e-commerce photos, videos & specs — with watermark, sensitive-word & brand-name removal plus video filtering."
                 : "全球首创超便捷浏览器网页插件：自动分析并总结网页产品独特卖点、撰写独家故事，协助整理电商图片、视频与参数素材，智能去水印、去敏感词、去品牌词并过滤无关视频。"}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="${isEn ? "/catalog/en/" : "/catalog/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
+              <a class="btn btn-primary btn-sm" href="${isEn ? "/collector/en/" : "/collector/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
               <a class="btn btn-secondary btn-sm" href="${STUDIO_BASE_URL}" target="_blank" rel="noopener">${isEn ? "Workspace" : "下载与工作台"}</a>
             </div>
           </article>
@@ -345,7 +345,7 @@ function buildHubHtml(isEn) {
                 ? "Ideal for solo sellers automating long-image OCR, spec sheets &amp; selling points."
                 : "适合个人卖家与外贸业务日常长图 OCR 识别、规格整理与卖点文案生成（Carousel 入门订阅 $19/月起）。"}</p>
               <ul class="price-list">
-                <li>${isEn ? "50 Catalog &amp; Copy exports / month" : "每月 50 次商品目录与卖点生成额度"}</li>
+                <li>${isEn ? "50 Detail &amp; Copy exports / month" : "每月 50 次商品目录与卖点生成额度"}</li>
                 <li>${isEn ? "OCR + automated size &amp; carton tables" : "支持长图 OCR 文字识别与箱规自动整理"}</li>
                 <li>${isEn ? "Instant activation via api.xiaomie.tools" : "付款后通过 api.xiaomie.tools 邮箱即时开通"}</li>
               </ul>
@@ -375,7 +375,7 @@ function buildHubHtml(isEn) {
               <div class="price-name">${isEn ? "Annual Studio Pro" : "年度专业版（Annual Studio Pro）"}</div>
               <div class="price-amount">$99 <small>/ yr</small></div>
               <p class="price-desc">${isEn
-                ? "Unlimited annual access to Catalog Generator workflows plus high-volume Studio features."
+                ? "Unlimited annual access to Detail Generator workflows plus high-volume Studio features."
                 : "年付低至 $8.25/月 · 解锁高频商品目录排版、多语种卖点生成与企业优先技术支持。"}</p>
               <ul class="price-list">
                 <li>${isEn ? "Unlimited catalog &amp; selling-point exports" : "全年度不限次长图 OCR 与规格目录整理"}</li>
@@ -492,8 +492,8 @@ function buildCarouselHtml(isEn) {
     : "小咩魔法轮播视频（Xiaomie Carousel Video Studio）：商品实拍图一键生成 30+ 语种母语配音视频与 SRT 字幕的在线 AI 工作台。";
 
   const extraLinks = isEn
-    ? `<a href="/">XiaoMie Hub</a><a href="/carousel/">🇨🇳 中文版</a><a href="/catalog/en/">Catalog Generator</a>`
-    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/catalog/">商品详情卖点生成器</a>`;
+    ? `<a href="/">XiaoMie Hub</a><a href="/carousel/">🇨🇳 中文版</a><a href="/collector/en/">Detail Generator</a>`
+    : `<a href="/">小咩总官网</a><a href="/carousel/en/">🇺🇸 English</a><a href="/collector/">商品详情卖点生成器</a>`;
 
   return `<!doctype html>
 <html lang="${lang}" data-app-id="carousel">
@@ -923,7 +923,7 @@ function buildCatalogJsonLd(lang, t) {
         "@type": "SoftwareApplication",
         name: lang.code.startsWith("zh")
           ? "小咩商品详情卖点生成器"
-          : "Xiaomie Product Catalog & Selling Point Generator",
+          : "Xiaomie Product Detail & Selling Point Generator",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Windows 10/11, macOS, Web",
         url: canonicalUrl,
@@ -963,7 +963,7 @@ function renderCatalogHtml(lang, t) {
     (l) => `  <link rel="alternate" hreflang="${l.code}" href="${getLangUrl(l)}" />`
   ).join("\n");
   const langOptions = LANGUAGES.map((l) => {
-    const u = l.slug ? `/catalog/${l.slug}/` : `/catalog/`;
+    const u = l.slug ? `/collector/${l.slug}/` : `/collector/`;
     return `<option value="${u}"${l.code === lang.code ? " selected" : ""}>${escapeHtml(l.label)}</option>`;
   }).join("");
 
@@ -1040,7 +1040,7 @@ function renderCatalogHtml(lang, t) {
   const pay = PAYMENTS_BY_LANG[lang.code] || PAYMENTS_BY_LANG.en;
   const profile = LOCALE_PROFILES_20[lang.code] || LOCALE_PROFILES_20["en"];
   const catalogLangLinks = LANGUAGES.map(
-    (l) => `<a href="${l.slug ? `/catalog/${l.slug}/` : `/catalog/`}">${escapeHtml(l.short)}</a>`
+    (l) => `<a href="${l.slug ? `/collector/${l.slug}/` : `/collector/`}">${escapeHtml(l.short)}</a>`
   ).join("");
 
   const sectionBlocks = {
@@ -1166,7 +1166,7 @@ ${hreflangs}
     <div class="container header-inner">
       <a class="brand" href="${isZh ? "/" : "/en/"}">
         <img src="/assets/cat-logo.jpg" alt="XiaoMie Tools Logo" width="38" height="38" />
-        <span>${escapeHtml(isZh ? "小咩商品详情卖点生成器" : "Xiaomie Catalog & Copy Generator")}</span>
+        <span>${escapeHtml(isZh ? "小咩商品详情卖点生成器" : "Xiaomie Detail & Selling Point Generator")}</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="${isZh ? "/" : "/en/"}">${escapeHtml(isZh ? "系列总官网" : "Suite Hub")}</a>
@@ -1271,8 +1271,8 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Online AI workspace that turns product photos into 30+ language native voiceover videos and SRT subtitles.
    - Plans: $19/mo Starter, $69 100-Credit Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
-2. Xiaomie Product Catalog & Selling Point Generator (小咩商品详情卖点生成器) — Live
-   - URL: https://xiaomie.tools/catalog/
+2. Xiaomie Product Detail & Selling Point Generator (小咩商品详情卖点生成器) — Live
+   - URL: https://xiaomie.tools/collector/
    - AI productivity software for long-image OCR text recognition, automated product specification structuring, multi-language localized selling-point copywriting, and catalog layout export.
    - Plans: $9/mo Starter, $69 100-Item Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
@@ -1329,8 +1329,6 @@ function main() {
     const t = TRANSLATIONS[lang.code];
     if (!t) throw new Error(`Missing translations for ${lang.code}`);
     const html = renderCatalogHtml(lang, t);
-    const outPath = lang.slug ? `catalog/${lang.slug}/index.html` : "catalog/index.html";
-    writeFileOut(outPath, html);
     const collectorPath = lang.slug ? `collector/${lang.slug}/index.html` : "collector/index.html";
     writeFileOut(collectorPath, html);
   }

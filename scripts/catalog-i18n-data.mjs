@@ -1,6 +1,6 @@
 import { EXTRA_10_TRANSLATIONS } from "./catalog-i18n-extra10.mjs";
 
-export const SITE_BASE_URL = "https://xiaomie.tools/catalog";
+export const SITE_BASE_URL = "https://xiaomie.tools/collector";
 export const STUDIO_BASE_URL = "https://xiaomie.tools/collector";
 export const API_BASE_URL = "https://api.xiaomie.tools";
 
@@ -178,7 +178,7 @@ export const TRANSLATIONS = {
   },
 
   "en": {
-    title: "Xiaomie Product Catalog & Selling Point Generator — Long-Image OCR & Multi-Language AI Catalog Studio",
+    title: "Xiaomie Product Detail & Selling Point Generator — Long-Image OCR & Multi-Language AI Catalog Studio",
     description: "AI productivity tool for global e-commerce teams: long-image OCR text recognition, automated product specification & packaging alignment, localized multi-language selling-point copywriting, and structured catalog export.",
     keywords: "product catalog generator, long image OCR text recognition, product specification organizer, multi-language selling point copywriting, catalog formatting export, SaaS ecommerce productivity",
     nav: { features: "Capabilities", compare: "Comparison", pricing: "Pricing", install: "How It Works", faq: "FAQ", cta: "View Plans" },
@@ -196,7 +196,7 @@ export const TRANSLATIONS = {
       { num: "0 Lag", label: "Local Long-Image OCR" },
       { num: "100% Pure", label: "Clean Single-Language Copy" }
     ],
-    featuresTitle: "Why Teams Use Xiaomie Product Catalog & Selling Point Generator",
+    featuresTitle: "Why Teams Use Xiaomie Product Detail & Selling Point Generator",
     featuresSub: "Replace manual spreadsheet typing and fragmented translations with an integrated pipeline: OCR recognition + spec alignment + localized copywriting + structured catalog export.",
     features: [
       { icon: "🔍", title: "Product Long-Image OCR Recognition", desc: "Built-in Tesseract WASM SIMD engine reads dense specifications, materials, capacities, and dimensions from ultra-long product detail images without freezing your browser." },
@@ -207,7 +207,7 @@ export const TRANSLATIONS = {
       { icon: "🔐", title: "BYOK Support & Email Ledger Portal", desc: "Sign in seamlessly via api.xiaomie.tools OTP verification. Paid tiers support Bring Your Own API Key (BYOK) for transparent cost control." }
     ],
     compareTitle: "Manual Catalog Prep vs. Xiaomie Catalog & Selling Point Generator",
-    compareHeaders: ["Workflow Step", "Manual Spreadsheets", "Xiaomie Catalog Generator"],
+    compareHeaders: ["Workflow Step", "Manual Spreadsheets", "Xiaomie Detail Generator"],
     compareRows: [
       ["Specs inside long images", "Read & transcribe manually by hand", "Local WASM OCR extracts specs automatically"],
       ["Multi-spec & carton math", "Misaligned weights, sizes & box counts", "Strict 1-to-1 alignment & carton consistency"],
@@ -261,7 +261,7 @@ export const TRANSLATIONS = {
     ],
     faqTitle: "Frequently Asked Questions (FAQ)",
     faqs: [
-      { q: "What does Xiaomie Product Catalog & Selling Point Generator do?", a: "It is an AI productivity workspace that reads text inside long product images using local OCR, organizes multi-variant dimensions, weights, packaging specs and pricing 1-to-1, generates localized selling-point copy, and exports clean structured catalogs." },
+      { q: "What does Xiaomie Product Detail & Selling Point Generator do?", a: "It is an AI productivity workspace that reads text inside long product images using local OCR, organizes multi-variant dimensions, weights, packaging specs and pricing 1-to-1, generates localized selling-point copy, and exports clean structured catalogs." },
       { q: "How fast is my plan activated after checkout?", a: "Activation is completely automatic and instantaneous via your api.xiaomie.tools email account immediately after payment completes." },
       { q: "Do you offer a refund policy?", a: "Yes! All plans are covered by our standard 14-day refund policy. Contact info@xiaomie.tools anytime for prompt assistance." }
     ],
@@ -626,7 +626,7 @@ export const TRANSLATIONS = {
       { icon: "🗂️", title: "จัดระเบียบและส่งออกแคตตาล็อก", desc: "จัดหมวดหมู่รูปภาพสะอาดและเอกสารข้อมูลสินค้าลงโฟลเดอร์พร้อมใช้งาน" }
     ],
     compareTitle: "ทำมือ vs. เครื่องมือสร้างแคตตาล็อก Xiaomie",
-    compareHeaders: ["ขั้นตอน", "ทำด้วยมือ", "Xiaomie Catalog Generator"],
+    compareHeaders: ["ขั้นตอน", "ทำด้วยมือ", "Xiaomie Detail Generator"],
     compareRows: [
       ["ข้อความในภาพยาว", "อ่านและพิมพ์เองทีละบรรทัด", "OCR ในเครื่องอ่านให้อัตโนมัติ"],
       ["ขนาดและสเปกกล่อง", "ข้อมูลคลาดเคลื่อนบ่อย", "จัดคู่ 1 ต่อ 1 ทุกตัวเลือกอัตโนมัติ"],

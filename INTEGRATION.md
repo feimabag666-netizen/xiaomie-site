@@ -9,7 +9,7 @@
 | 域名 / 路径 | 用途 | 所属项目 |
 | --- | --- | --- |
 | `https://xiaomie.tools/` | 系列软件总官网 & 统一入口（含 Terms / Privacy / Refund） | `xiaomie-site` |
-| `https://xiaomie.tools/catalog/` | 小咩商品详情卖点生成器 10 语种落地页 | `xiaomie-site` |
+| `https://xiaomie.tools/collector/` | 小咩商品详情卖点生成器 10 语种落地页 | `xiaomie-site` |
 | `https://xiaomie.tools/carousel/` | 小咩魔法轮播视频 多语种落地页 | `xiaomie-site` |
 | `https://xiaomie.tools/collector` | 小咩商品详情卖点生成器下载与工作台入口 | `XiaoMie Tools` |
 | `https://carousel.xiaomie.tools/` | 小咩魔法轮播视频在线工作台 | `XiaoMie Tools` |
@@ -23,7 +23,7 @@
 
 | `app_id` | 软件名称 | 默认试用额度 | 套餐 `planId` |
 | --- | --- | --- | --- |
-| `catalog` | 小咩商品详情卖点生成器 (`Xiaomie Product Catalog & Selling Point Generator`) | `20` 次 | `monthly9` (\$9/mo) · `pack100` (\$69, 100次) · `annual99` (\$99/yr) |
+| `catalog` | 小咩商品详情卖点生成器 (`Xiaomie Product Detail & Selling Point Generator`) | `20` 次 | `monthly9` (\$9/mo) · `pack100` (\$69, 100次) · `annual99` (\$99/yr) |
 | `carousel` | 小咩魔法轮播视频 (`Xiaomie Carousel Video Studio`) | `1` 次 | `monthly19` (\$19/mo) · `pack50` (\$49.9) · `pack100` (\$69.9) · `annual99` (\$99/yr) |
 | `site` | 官网账号中心（兜底） | `0` 次 | `monthly9` · `monthly19` · `pack100` · `annual99` |
 

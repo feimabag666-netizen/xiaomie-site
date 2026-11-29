@@ -10,9 +10,9 @@ export const APP_REGISTRY = {
   catalog: {
     appId: "catalog",
     nameZh: "小咩商品详情卖点生成器",
-    nameEn: "Xiaomie Product Catalog & Selling Point Generator",
+    nameEn: "Xiaomie Product Detail & Selling Point Generator",
     fromName: "XiaoMie Tools",
-    homeUrl: "https://xiaomie.tools/catalog/",
+    homeUrl: "https://xiaomie.tools/collector/",
     defaultTrialQuota: 20,
     plans: {
       monthly9: {
@@ -21,7 +21,7 @@ export const APP_REGISTRY = {
         cny: 68,
         credits: 30,
         type: "subscription",
-        title: "Catalog Generator Starter ($9/mo)",
+        title: "Detail Generator Starter ($9/mo)",
       },
       pack100: {
         amount: 69,
@@ -29,7 +29,7 @@ export const APP_REGISTRY = {
         cny: 500,
         credits: 100,
         type: "pack",
-        title: "Catalog Generator 100-Item Pack ($69)",
+        title: "Detail Generator 100-Item Pack ($69)",
       },
       annual99: {
         amount: 99,
@@ -37,7 +37,7 @@ export const APP_REGISTRY = {
         cny: 699,
         credits: -1,
         type: "subscription",
-        title: "Catalog Generator Pro Annual ($99/yr)",
+        title: "Detail Generator Pro Annual ($99/yr)",
       },
     },
   },
@@ -149,7 +149,7 @@ export const APP_REGISTRY = {
         cny: 68,
         credits: 30,
         type: "subscription",
-        title: "Catalog & Copy Monthly ($9/mo)",
+        title: "Detail & Copy Monthly ($9/mo)",
       },
       monthly19: {
         amount: 19,
@@ -187,7 +187,7 @@ export const APP_REGISTRY = {
   },
 };
 
-export const MEMBER_APP_IDS = ["collector", "carousel", "translator", "catalog"];
+export const MEMBER_APP_IDS = ["collector", "carousel", "translator"];
 
 const PLAN_RANK = {
   trial: 1,

@@ -9,8 +9,8 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Online AI workspace that turns product photos into 30+ language native voiceover videos and SRT subtitles.
    - Plans: $19/mo Starter, $69 100-Credit Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
-2. Xiaomie Product Catalog & Selling Point Generator (小咩商品详情卖点生成器) — Live
-   - URL: https://xiaomie.tools/catalog/
+2. Xiaomie Product Detail & Selling Point Generator (小咩商品详情卖点生成器) — Live
+   - URL: https://xiaomie.tools/collector/
    - AI productivity software for long-image OCR text recognition, automated product specification structuring, multi-language localized selling-point copywriting, and catalog layout export.
    - Plans: $9/mo Starter, $69 100-Item Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
 
