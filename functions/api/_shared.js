@@ -394,3 +394,39 @@ export async function sendSmtpEmail({ host, port, user, pass, fromName, replyTo,
     try { await socket.close(); } catch {}
   }
 }
+
+const PAID_PLANS = new Set(["pack50", "pack100", "pack_1000", "lifetime", "pro", "monthly9", "annual99", "free_vip"]);
+
+export async function computeCrossAppPricing(env, email) {
+  const apps = await getAllAppAccounts(env, email);
+  const ownedPaidApps = apps
+    .filter((item) => item && item.account && PAID_PLANS.has(item.account.plan))
+    .map((item) => item.app_id);
+  const pricing = apps.map((item) => {
+    const appCfg = APP_REGISTRY[item.app_id];
+    const hasOtherPaid = ownedPaidApps.some((id) => id !== item.app_id);
+    const discountRate = hasOtherPaid ? 0.8 : 1.0;
+    const plans = {};
+    for (const [planId, p] of Object.entries((appCfg && appCfg.plans) || {})) {
+      plans[planId] = {
+        ...p,
+        originalAmount: p.amount,
+        finalAmount: Number((p.amount * discountRate).toFixed(2)),
+        discountPercent: hasOtherPaid ? 20 : 0,
+      };
+    }
+    return {
+      app_id: item.app_id,
+      nameZh: item.nameZh,
+      nameEn: item.nameEn,
+      crossAppDiscountEligible: hasOtherPaid,
+      discountPercent: hasOtherPaid ? 20 : 0,
+      plans,
+    };
+  });
+  return {
+    ownedPaidApps,
+    bundleDiscountPercent: 20,
+    pricing,
+  };
+}

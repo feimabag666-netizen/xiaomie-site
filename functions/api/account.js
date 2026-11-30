@@ -1,4 +1,5 @@
 import {
+  computeCrossAppPricing,
   getAllAppAccounts,
   getLedgerKey,
   getOrInitAccount,
@@ -25,7 +26,13 @@ export async function onRequestPost(context) {
 
     if (action === "overview") {
       const apps = await getAllAppAccounts(context.env, email);
-      return json({ ok: true, email, apps });
+      const bundle = await computeCrossAppPricing(context.env, email);
+      return json({ ok: true, email, apps, bundle });
+    }
+
+    if (action === "pricing") {
+      const bundle = await computeCrossAppPricing(context.env, email);
+      return json({ ok: true, email, ...bundle });
     }
 
     if (action === "sync") {
