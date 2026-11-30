@@ -13,6 +13,26 @@ export async function onRequestOptions() {
   return optionsResponse();
 }
 
+export async function onRequestGet(context) {
+  try {
+    const url = new URL(context.request.url);
+    const email = String(url.searchParams.get("email") || "").trim().toLowerCase();
+    const action = String(url.searchParams.get("action") || "pricing").trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ ok: true, service: "xiaomie-account-api", methods: ["GET", "POST"], actions: ["get", "pricing", "overview", "sync", "consume"] }, 200);
+    }
+    if (action === "overview") {
+      const apps = await getAllAppAccounts(context.env, email);
+      const bundle = await computeCrossAppPricing(context.env, email);
+      return json({ ok: true, email, apps, bundle });
+    }
+    const bundle = await computeCrossAppPricing(context.env, email);
+    return json({ ok: true, email, ...bundle });
+  } catch (err) {
+    return json({ ok: false, error: err?.message || "Account query failed" }, 500);
+  }
+}
+
 export async function onRequestPost(context) {
   try {
     const body = await context.request.json().catch(() => ({}));
