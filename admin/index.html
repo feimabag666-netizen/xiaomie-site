@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XiaoMie Tools · 统一管理总控台</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --brand: #4f46e5;
+      --brand-soft: #eef2ff;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-dot {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 16px;
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-link {
+      text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+      padding: 7px 12px; transition: border-color .15s, background .15s;
+    }
+    .nav-link:hover { border-color: var(--brand); color: var(--brand); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,.04);
+    }
+    .card-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    .card-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .login-box { max-width: 420px; margin: 56px auto; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 9px;
+      font-size: 13.5px; color: var(--ink); background: #fff; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; background: var(--brand); color: #fff;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .btn.ghost { background: #fff; color: var(--ink); border-color: #d1d5db; }
+    .btn.ok { background: var(--ok); }
+    .btn.sm { padding: 6px 11px; font-size: 12.5px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .app-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+      background: #fcfcfd; display: flex; flex-direction: column; gap: 10px;
+    }
+    .app-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .app-name { font-weight: 700; font-size: 14.5px; }
+    .app-id { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+    }
+    .pill.paid { background: var(--ok-soft); color: var(--ok); }
+    .pill.trial { background: #f1f5f9; color: #475569; }
+    .pill.disc { background: var(--brand-soft); color: var(--brand); }
+    .meta-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+    .meta-line strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .alert {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; display: none;
+    }
+    .alert.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #a7f3d0; }
+    .alert.err { background: var(--err-soft); color: var(--err); border: 1px solid #fecaca; }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 860px) { .sub-grid { grid-template-columns: 1fr; } }
+    .sub-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+      text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
+    }
+    .sub-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .sub-card span { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-dot">X</div>
+        <div>
+          <h1>XiaoMie Tools · 统一管理总控台</h1>
+          <p>一屏管理三件套账号权益、连环购 8 折资格与各子站后台</p>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <a class="nav-link" href="https://xiaomie.tools/" target="_blank" rel="noopener">总站首页</a>
+        <a class="nav-link" href="https://generator.xiaomie.tools/admin/" target="_blank" rel="noopener">详情生成器后台</a>
+        <a class="nav-link" href="https://carousel.xiaomie.tools/" target="_blank" rel="noopener">轮播视频工作台</a>
+        <a class="nav-link" href="https://xiaomie-license-service.feimabag666.workers.dev/admin" target="_blank" rel="noopener">图片翻译后台</a>
+        <button id="btnLogout" class="btn ghost sm" style="display:none">退出</button>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <div id="loginCard" class="card login-box">
+      <h2 class="card-title">管理员身份验证</h2>
+      <p class="card-sub">使用管理员邮箱与 Cloudflare 环境变量 <code>ADMIN_SECRET</code> 登录总控台。</p>
+      <div class="field">
+        <label for="inpAdminEmail">管理员邮箱</label>
+        <input id="inpAdminEmail" type="email" value="feimabag666@gmail.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="inpAdminSecret">管理员密钥</label>
+        <input id="inpAdminSecret" type="password" placeholder="请输入管理员密钥" autocomplete="current-password" />
+      </div>
+      <button id="btnLogin" class="btn" style="width:100%">登录总控台</button>
+    </div>
+
+    <div id="dashView" style="display:none">
+      <div class="card">
+        <h2 class="card-title">按邮箱查询三件套统一权益</h2>
+        <p class="card-sub">实时读取 <code>XIAOMIE_KV</code> 账本，查看该用户在详情生成器、轮播视频、图片翻译的权益与 8 折资格。</p>
+        <div class="row">
+          <input id="inpLookupEmail" type="email" value="feimabag666@gmail.com" placeholder="输入用户邮箱（例如 user@example.com）" style="flex:1;min-width:240px" />
+          <button id="btnLookup" class="btn">查询三端权益</button>
+        </div>
+      </div>
+
+      <div id="userResultCard" class="card" style="display:none">
+        <div class="row" style="justify-content:space-between;margin-bottom:16px">
+          <div>
+            <h2 class="card-title" id="resEmail" style="margin-bottom:2px"></h2>
+            <div class="card-sub" id="resBundleSummary" style="margin-bottom:0"></div>
+          </div>
+          <span id="resDiscountPill" class="pill disc"></span>
+        </div>
+        <div id="appsGrid" class="grid-3"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">各子项目独立控制台入口</h2>
+        <p class="card-sub">需要查看各产品明细账本、反馈图片或生成记录时，可直接跳转对应子后台。</p>
+        <div class="sub-grid">
+          <a class="sub-card" href="https://generator.xiaomie.tools/admin/" target="_blank" rel="noopener">
+            <strong>小咩商品详情卖点生成器 · 后台</strong>
+            <span>管理插件试用/VIP/终身名单与邮件通知</span>
+          </a>
+          <a class="sub-card" href="https://carousel.xiaomie.tools/" target="_blank" rel="noopener">
+            <strong>小咩魔法轮播视频 · 工作台</strong>
+            <span>管理员登录后点击顶部管理入口管理视频额度</span>
+          </a>
+          <a class="sub-card" href="https://xiaomie-license-service.feimabag666.workers.dev/admin" target="_blank" rel="noopener">
+            <strong>小咩魔法图片翻译 · 授权后台</strong>
+            <span>管理桌面端授权账号与用户原图/译图反馈包</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    let adminCreds = null;
+
+    function showAlert(msg, type = "ok") {
+      const box = $("alertBox");
+      box.textContent = msg;
+      box.className = "alert " + type;
+      box.style.display = "block";
+      setTimeout(() => { box.style.display = "none"; }, 5000);
+    }
+
+    async function callAdmin(payload) {
+      const r = await fetch("/api/admin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Email": adminCreds?.email || "",
+          "X-Admin-Secret": adminCreds?.secret || "",
+        },
+        body: JSON.stringify(payload),
+      });
+      const j = await r.json().catch(() => ({ ok: false, error: "Invalid server response" }));
+      if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+      return j;
+    }
+
+    function renderApps(data) {
+      $("userResultCard").style.display = "block";
+      $("resEmail").textContent = data.email;
+      const owned = (data.bundle?.ownedPaidApps || []);
+      const disc = Number(data.bundle?.bundleDiscountPercent || 0);
+      $("resBundleSummary").textContent = owned.length
+        ? `已购付费应用：${owned.join(" / ")}（加购其余软件自动享 8 折）`
+        : "暂无付费应用（购买任意 1 款后，其余 2 款自动解锁 8 折）";
+      $("resDiscountPill").textContent = disc > 0 ? `已激活连环购 ${100 - disc} 折` : "未触发连环折扣";
+
+      const planOptions = {
+        generator: [["free_vip","终身免费 VIP"],["lifetime","终身 Pro ($139)"],["pack100","百品包 ($69)"],["trial","试用版 (20次)"]],
+        carousel: [["free_vip","终身免费 VIP"],["lifetime","终身不限量"],["annual99","年卡 Pro ($99)"],["pack100","100次包 ($69.9)"],["pack50","50次包 ($49.9)"],["trial","试用版 (1次)"]],
+        translator: [["free_vip","终身免费 VIP"],["lifetime","终身 Pro ($299)"],["pack_1000","1000张包 ($99)"],["trial","试用版 (20次)"]],
+      };
+
+      $("appsGrid").innerHTML = (data.apps || []).map(a => {
+        const isPaid = !["trial", "free"].includes(a.plan);
+        const opts = (planOptions[a.app_id] || planOptions.generator)
+          .map(([v, lbl]) => `<option value="${esc(v)}" ${a.plan === v ? "selected" : ""}>${esc(lbl)}</option>`)
+          .join("");
+        const quotaText = a.quotaLimit >= 99999 ? "不限次数" : `${a.usedCount || 0} / ${a.quotaLimit || 0}`;
+        return `
+          <div class="app-card">
+            <div class="app-head">
+              <div>
+                <div class="app-name">${esc(a.nameZh || a.app_id)}</div>
+                <div class="app-id">${esc(a.app_id)}</div>
+              </div>
+              <span class="pill ${isPaid ? "paid" : "trial"}">${esc(a.plan)}</span>
+            </div>
+            <div class="meta-line"><span>已用 / 总额度</span><strong>${esc(quotaText)}</strong></div>
+            <div class="meta-line"><span>剩余可用</span><strong>${a.quotaLimit >= 99999 ? "∞" : esc(a.remaining ?? 0)}</strong></div>
+            <div class="field" style="margin:4px 0 0">
+              <select data-plan-for="${esc(a.app_id)}">${opts}</select>
+            </div>
+            <button class="btn ok sm" data-grant-app="${esc(a.app_id)}">保存该端权益</button>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-grant-app]").forEach(btn => {
+        btn.onclick = async () => {
+          const appId = btn.getAttribute("data-grant-app");
+          const sel = document.querySelector(`[data-plan-for="${appId}"]`);
+          const plan = sel ? sel.value : "lifetime";
+          btn.disabled = true;
+          try {
+            const res = await callAdmin({ action: "grant", email: data.email, app_id: appId, plan });
+            renderApps(res);
+            showAlert(`已更新 ${data.email} 在 ${appId} 的权益为 ${plan}`);
+          } catch (e) {
+            showAlert(e.message, "err");
+          } finally {
+            btn.disabled = false;
+          }
+        };
+      });
+    }
+
+    $("btnLogin").onclick = async () => {
+      adminCreds = {
+        email: $("inpAdminEmail").value.trim(),
+        secret: $("inpAdminSecret").value.trim(),
+      };
+      try {
+        await callAdmin({ action: "ping" });
+        $("loginCard").style.display = "none";
+        $("dashView").style.display = "block";
+        $("btnLogout").style.display = "inline-flex";
+        showAlert("管理员验证成功");
+        $("btnLookup").click();
+      } catch (e) {
+        adminCreds = null;
+        showAlert(e.message, "err");
+      }
+    };
+
+    $("btnLogout").onclick = () => {
+      adminCreds = null;
+      $("inpAdminSecret").value = "";
+      $("loginCard").style.display = "block";
+      $("dashView").style.display = "none";
+      $("btnLogout").style.display = "none";
+    };
+
+    $("btnLookup").onclick = async () => {
+      const email = $("inpLookupEmail").value.trim();
+      if (!email) return;
+      try {
+        const res = await callAdmin({ action: "lookup", email });
+        renderApps(res);
+      } catch (e) {
+        showAlert(e.message, "err");
+      }
+    };
+  </script>
+</body>
+</html>
