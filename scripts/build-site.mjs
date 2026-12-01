@@ -425,8 +425,8 @@ function buildHubHtml(isEn) {
                 <div class="price-name">${isEn ? "Lifetime License (All 3 Modes Free Forever)" : "终身授权（买断即全模式永久免费）"}</div>
                 <div class="price-amount">$59 <small>${isEn ? "/ unlimited forever" : "（国内参考价 ¥399）"}</small></div>
                 <p class="price-desc">${isEn
-                  ? "One-time payment: all 3 modes (Offline Local + Smart Fast + Deep AI Review via free APIs) are unlimited forever with $0 per-image software fees—unlike comparable tools that charge per image."
-                  : "一次买断终身版后，全部 3 种模式永久免费、不限张数、软件使用无任何其他费用（纯本地模式免 Key 覆盖 95%+，2 个 AI 复查模式也走官方免费 API）；市面上同等画质工具全都是按张收费。"}</p>
+                  ? "One-time payment: all 3 modes (Offline Local + Smart Fast + Deep AI Review via free APIs) are unlimited forever with $0 per-image software fees—whereas comparable tools charge recurring per-image fees and still lag noticeably in multi-language typography &amp; long-tail product image fidelity."
+                  : "一次买断终身版后，全部 3 种模式永久免费、不限张数、软件使用无任何其他费用（纯本地模式免 Key 覆盖 95%+，2 个 AI 复查模式也走官方免费 API）；而市面上达到或接近同等原图无损重绘与排版水平的工具全都是按张持续收费，且在复杂多语种排版与长尾电商图上的翻译还原质量仍明显落后。"}</p>
               </div>
               <button type="button" class="btn btn-disabled btn-sm" disabled>${isEn ? "Coming Soon" : "即将上线"}</button>
             </div>
@@ -878,7 +878,7 @@ function renderSuiteDeepShowcase(isZh) {
               </tr>
               <tr>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🖼️ 图片翻译 · 隐私与费用" : "🖼️ Image Translator · Cost"}</td>
-                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "市面上达到或接近同等原图重绘水平的工具，全都是按张持续收费，且原图必须上传云端" : "Every comparable high-quality tool charges recurring per-image fees and requires cloud uploads"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "市面上达到或接近同等原图重绘与排版水平的工具全都是按张持续收费，原图必须上云，且在复杂多语种长尾图上的翻译还原质量仍明显落后" : "Comparable tools charge recurring per-image fees, require cloud upload, and still lag noticeably in complex multi-language layout &amp; long-tail fidelity"}</td>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "买断终身版（¥399 / $59）后，<strong>全部 3 种模式永久免费不限张数、0 按张收费</strong>（本地离线免 Key 覆盖 95%+，2 个 AI 模式也走免费 API，原图不出本机）；支持先免费试用 20 张，另有 ¥100（$14.9）/1000张包" : "One-time Lifetime ($59 / ¥399) unlocks <strong>all 3 modes free forever with $0/image fees</strong> (Offline needs no key for 95%+ images; both AI modes use free-tier APIs); 20 free trial images; $14.9 / 1,000-img pack"}</td>
               </tr>
               <tr>
