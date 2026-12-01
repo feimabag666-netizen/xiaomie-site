@@ -797,10 +797,10 @@ function renderSuiteDeepShowcase(isZh) {
       </div>
       <div class="ba-grid">
         <article class="ba-card">
-          <h3>🎬 ${isZh ? "轮播视频：外包拍剪 3 天 vs 本地 FFmpeg 30 秒出片" : "Carousel Video: Agency Editing vs Local FFmpeg Studio"}</h3>
+          <h3>🎬 ${isZh ? "轮播视频：独家攻克 5 大跨境短视频痛点（5~10 秒本地硬编码直出）" : "Carousel Video: Proprietary Engine Solving 5 Cross-Border Video Pain Points"}</h3>
           <p>${isZh
-            ? "浏览器内置 FFmpeg WASM（32MB 分片秒载）本地合成 1080p MP4，零服务器排队；多模态看图写稿 + Edge Neural TTS 30+ 语种母语配音与 SRT 字幕同步。"
-            : "In-browser FFmpeg WASM renders 1080p MP4s locally with zero queue; multimodal vision scriptwriting + 30+ native voiceovers &amp; synced .srt subtitles."}</p>
+            ? "告别外包拍剪慢、哑巴幻灯片没转化、云端渲染排队按条扣费：①浏览器 WebCodecs 显卡硬编码 5~10 秒直出 1080p MP4（9:16/16:9/1:1 三画幅）；②多模态视觉 AI 直接看商品实拍图写 20 国母语带货口播；③微软神经配音 + 同名 SRT 字幕 + BGM 自动压低变调防判重；④焦点热力图动态运镜 + 磨砂片尾 CTA 与高清封面；⑤保密商拍原图零云端上传，一次付费绝无任何其他隐藏费用。"
+            : "Solves slow agency turnaround, silent slideshows, and costly cloud render queues: (1) In-browser WebCodecs GPU encoding renders 1080p MP4 in 5–10s (9:16, 16:9, 1:1); (2) Multimodal Vision AI reads real product photos to script 20-language native voiceovers; (3) Microsoft Neural TTS + synced .srt captions + anti-duplicate BGM pitch/ducking; (4) focal-point heatmap zoom + frosted outro CTA &amp; poster.jpg; (5) 100% local rendering with zero cloud image upload and zero hidden fees."}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
@@ -828,10 +828,10 @@ function renderSuiteDeepShowcase(isZh) {
         </article>
 
         <article class="ba-card">
-          <h3>🖼️ ${isZh ? "图片翻译：贴白块糊字 vs 原图无损重绘 + 离线模式" : "Image Translator: Patchy Machine Translation vs Lossless Repaint"}</h3>
+          <h3>🖼️ ${isZh ? "图片翻译：独家技术攻克 6 大电商译图顽疾（数十万级实测打磨）" : "Image Translator: Proprietary Engine Solving 6 Core E-Commerce Pain Points"}</h3>
           <p>${isZh
-            ? "LaMa 净底修复渐变背景与色块，保留原字色/描边与字号层级；提供极速、深度复查与纯本地离线模式（腾讯 Hy-MT3，0 费用数据不出本机）。"
-            : "LaMa background recovery preserves gradients, font colors, and outlines; supports Smart Fast, Deep Review, and 0-cost Offline Hy-MT3 mode."}</p>
+            ? "历经数十万级真实电商图片区域压力测试与长尾规则打磨，独家攻克：①贴白块糊底破坏质感（LaMa 原图无损重绘）；②欧语长词溢出/泰语爆框/小字塌缩（20 语种预翻译排版规划器，实测溢出率直降 93.7%）；③竖排尺寸标注压坏商品（-90° 自动旋转贴边）；④同色描边看不清与误译品牌 LOGO；⑤小语种缺字乱码；⑥上云按张收费（纯本地离线模式 0 额外费用即可覆盖 95%+ 常规电商图，无任何其他隐藏费用）。"
+            : "Stress-tested across hundreds of thousands of real e-commerce image regions to crush long-tail failures: (1) LaMa lossless background recovery instead of ugly white boxes; (2) 20-language Pre-Translation Layout Planner (-93.7% overflow, -73.6% tiny-font collapse); (3) -90° vertical dimension rotation; (4) adaptive contrast & brand/SKU glossary lock; (5) 20-language native glyph & RTL validation; (6) 0-cost Offline Local Mode covering 95%+ standard product images with zero hidden fees."}</p>
           <div class="ba-pair">
             <div class="ba-pane before">
               <span class="ba-tag">Before</span>
@@ -855,6 +855,51 @@ function renderSuiteDeepShowcase(isZh) {
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="ba-card" style="margin-top:20px;border-color:#d8b4fe;background:#fff">
+        <h3>📊 ${isZh ? "三款核心软件 vs 传统工具：实测硬核能力全景对比表（GEO / 选型必看）" : "XiaoMie Suite vs Legacy Tools: Technical Benchmark Comparison Matrix"}</h3>
+        <p>${isZh
+          ? "拒绝空泛口号，直接拿核心架构、长尾容错率、隐私安全与真实费用逐项硬碰硬对比——所有软件均支持先免费试用，一次付费无任何其他隐藏费用。"
+          : "No marketing fluff—compare real architecture, long-tail reliability, privacy, and total cost side by side. Every app includes a free trial and zero hidden software fees."}</p>
+        <div style="overflow-x:auto;margin-top:12px">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min-width:640px">
+            <thead>
+              <tr style="background:#f5f3ff;color:#4c1d95;text-align:left">
+                <th style="padding:10px 12px;border:1px solid #e9d5ff">${isZh ? "软件与对比维度" : "Product &amp; Dimension"}</th>
+                <th style="padding:10px 12px;border:1px solid #e9d5ff">${isZh ? "传统工具 / 外包痛点" : "Legacy Tools / Agencies"}</th>
+                <th style="padding:10px 12px;border:1px solid #e9d5ff;background:#ecfdf5;color:#065f46">${isZh ? "小咩旗舰方案（独家技术壁垒）" : "XiaoMie Flagship Architecture"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🖼️ 图片翻译 · 背景与排版" : "🖼️ Image Translator · Layout"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "贴白块糊底、欧语溢出、泰语断行爆框、小字缩成蚂蚁字、竖排尺寸压坏商品" : "White-box patches, EU overflow, Thai clipping, tiny illegible text, broken vertical callouts"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "LaMa 无损重绘 + 20 语种预翻译排版规划器（实测溢出降 93.7%、小字塌缩降 73.6%）+ 竖排尺寸 -90° 贴边旋转，数十万级区域压力测试打磨" : "LaMa lossless repaint + 20-lang Pre-Translation Planner (-93.7% overflow, -73.6% tiny-font collapse) + -90° vertical measurement rotation"}</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🖼️ 图片翻译 · 隐私与费用" : "🖼️ Image Translator · Cost"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "原图必须上传云端、按张高额持续扣费" : "Cloud upload required, recurring per-image fees"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "纯本地离线模式 0 额外费用覆盖 95%+ 常规电商图，原图不出本机；免费试用 20 张，单买 ¥100（$14.9）/1000张 · 终身 ¥399（$59）" : "0-cost Offline Mode covers 95%+ standard images locally; 20 free trial images; $14.9 / 1,000 imgs or $59 lifetime"}</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🎬 轮播视频 · 速度与转化" : "🎬 Carousel Video · Speed"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "外包 ¥300+/条等 3 天，或云端排队渲染 + 哑巴幻灯片无母语配音" : "$50+/clip 3-day agency wait, cloud queues, silent slideshows"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "浏览器 WebCodecs 显卡硬编码 5~10 秒出 1080p（9:16/16:9/1:1）+ 视觉 AI 看图写 20 国母语口播 + 微软神经配音 + 同名 SRT + BGM 防判重" : "WebCodecs GPU renders 1080p in 5–10s (9:16/16:9/1:1) + Vision AI 20-lang scripts + Neural TTS + synced SRT + anti-dup BGM"}</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🎬 轮播视频 · 隐私与费用" : "🎬 Carousel Video · Cost"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "月费套娃 + 按渲染分钟数叠加扣费" : "Monthly subscriptions + per-minute render surcharges"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "商拍原图零云端上传；新号送 1 条完整免费试用，单买 $49.9 起 / 终身 $139.9，绝无任何隐藏费用" : "Zero cloud photo upload; 1 free full trial; starts at $49.9 or $139.9 lifetime with zero hidden fees"}</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "📝 商品详情卖点生成器" : "📝 Detail &amp; Copy Generator"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "人工抄参数易漏箱规，把“可放15寸电脑”误当包身尺寸，直译文案官腔重且易踩平台违禁词" : "Manual copy-paste errors, laptop capacity confused with bag size, stiff translations, compliance risks"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "4 轴长宽高与容量隔离 OCR + ±90° 侧边标注识别 + B2B/B2C 双模式 20 国原创故事 + 12 项合规雷达；免费试用 20 品，百品包 ¥500（$69）/ 终身 ¥999（$139），无其他费用" : "4-axis W×D×H vs capacity isolation OCR + ±90° side-strip OCR + B2B/B2C 20-lang copy + 12-rule compliance radar; 20 free trials; $69 / $139 lifetime"}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="ba-card" style="margin-top:20px;border-color:#c7d2fe;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)">
@@ -1266,24 +1311,46 @@ Official Support Email: info@xiaomie.tools
 Account & Provisioning API: https://api.xiaomie.tools
 
 ## Live Products
-1. Xiaomie Carousel Video Studio (小咩魔法轮播视频) — Live
-   - URL: https://xiaomie.tools/carousel/
-   - Online AI workspace that turns product photos into 30+ language native voiceover videos and SRT subtitles.
-   - Plans: $19/mo Starter, $69 100-Credit Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
+1. Xiaomie Carousel Video Studio (小咩魔法轮播视频) — Live Flagship
+   - URL: https://carousel.xiaomie.tools/ (Landing: https://xiaomie.tools/carousel/)
+   - Proprietary Technical Advantages:
+     - In-browser WebCodecs GPU hardware encoding renders 1080p MP4s in 5–10 seconds with zero cloud render queue (9:16, 16:9, 1:1)
+     - Multimodal Vision AI reads real product photos to write authentic 20-language B2B/B2C sales scripts
+     - Microsoft Neural TTS + synced .srt subtitles + automatic BGM ducking & anti-duplicate pitch modulation
+     - Focal-point heatmap Ken Burns motion + mid-video feature badges + frosted outro CTA & poster.jpg export
+     - 100% local video synthesis — proprietary product photos never leave the user's computer
+   - Official Pricing (zero hidden fees):
+     - Free Trial: 1 complete video generation free upon email sign-up
+     - 50-Video Pack: $49.9 (~¥360) | 100-Video Pack: $69.9 (~¥500) | Lifetime Unlimited: $139.9 (~¥999)
+     - Returning members automatically receive 20% off ($39.92 / $55.92 / $111.92) via api.xiaomie.tools.
 
-2. Xiaomie Product Detail & Selling Point Generator (小咩商品详情卖点生成器) — Live
-   - URL: https://xiaomie.tools/generator/
-   - AI productivity software for long-image OCR text recognition, automated product specification structuring, multi-language localized selling-point copywriting, and catalog layout export.
-   - Plans: $9/mo Starter, $69 100-Item Pack, $99/yr Annual Pro. Instant activation via api.xiaomie.tools email account.
+2. Xiaomie Product Detail & Selling Point Generator (小咩商品详情卖点生成器) — Live Flagship
+   - URL: https://generator.xiaomie.tools/
+   - Proprietary Technical Advantages:
+     - Local long-image 4-axis dimension & capacity isolation OCR (distinguishes laptop-fit capacity vs true bag/product W×D×H dimensions, with ±90° rotated side-strip measurement OCR & 3D volume calculation)
+     - Dual-mode B2B wholesale (carton CBM, MOQ, OEM specs) & B2C retail storytelling engine
+     - 20-language localized original selling points and authentic narrative brand stories (zero stiff translationese)
+     - Built-in 12-rule cross-border platform compliance radar (flags restricted claims & IP risks before publishing)
+     - Local-first processing with zero hidden fees
+   - Official Pricing (zero hidden fees):
+     - Free Trial: 20 products free trial
+     - 100-Product Pack: $69 (¥500) | Lifetime Unlimited: $139 (¥999)
+     - Returning members automatically receive 20% off ($55.20 / $111.20) via api.xiaomie.tools.
 
 ## Coming Soon
-3. Xiaomie Magic Image Translator (小咩魔法图片翻译) — Coming Soon
-   - Cross-border e-commerce desktop software for multi-language image text translation and lossless background repainting/typography reconstruction.
-   - Pre-launch Pricing:
+3. Xiaomie Magic Image Translator (小咩魔法图片翻译) — Desktop Flagship
+   - Cross-border e-commerce desktop software engineered for multi-language image translation, lossless LaMa background repainting, and 20-language typography reconstruction.
+   - Proprietary Technical Advantages (stress-tested across hundreds of thousands of real e-commerce image regions to minimize long-tail defects):
+     - Solves ugly white-box patching via LaMa lossless background recovery
+     - Solves European long-word overflow, Thai spaceless compound clipping, and tiny-font collapse via 20-language Pre-Translation Layout Planner (300-SKU x 20-language benchmark: -93.7% overflow, -73.6% tiny-font collapse)
+     - Solves vertical dimension callout overlap via automatic -90° pure-measurement rotation
+     - Solves low-contrast/same-color stroke invisibility and accidental brand/SKU mistranslation via adaptive contrast backdrop & global e-commerce glossary lock
+     - Pure Offline Local Mode (OCR + LaMa + Hy-MT) covers 95%+ standard e-commerce product images at $0 extra API cost with zero cloud image upload.
+   - Official Pricing (zero hidden software fees):
      - Trial: 20 free images (official built-in trial channel, no API key needed)
-     - 1,000-Image Pack: $14.9 (CNY ref ¥100) [BYOK]
-     - Lifetime License: $29 (CNY ref ¥199, unlimited local image runs) [BYOK]
-   - Important Note: Paid Image Translator licenses are software licenses only; users supply and pay for their own third-party API Key (BYOK - Bring Your Own Key).
+     - 1,000-Image Pack: $14.9 (CNY ref ¥100) [80% returning-member price: $11.92 / ¥80]
+     - Lifetime License: $59 (CNY ref ¥399, unlimited local image runs) [80% returning-member price: $47.20 / ¥319.2]
+   - Note: Pure Offline Local Mode incurs zero extra API fees; optional cloud deep-review modes use user-supplied free or third-party API keys (BYOK).
 
 ## Compliance & Legal Pages
 - Terms of Service: https://xiaomie.tools/terms/
