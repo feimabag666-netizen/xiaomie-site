@@ -43,7 +43,7 @@ Account & Provisioning API: https://api.xiaomie.tools
      - Trial: 20 free images (official built-in trial channel, no API key needed)
      - 1,000-Image Pack: $14.9 (CNY ref ¥100) [80% returning-member price: $11.92 / ¥80]
      - Lifetime License: $59 (CNY ref ¥399, unlimited local image runs) [80% returning-member price: $47.20 / ¥319.2]
-   - Note: Pure Offline Local Mode incurs zero extra API fees; optional cloud deep-review modes use user-supplied free or third-party API keys (BYOK).
+   - Note: After purchasing the Lifetime License, all 3 modes (Offline Local + Smart Fast + Deep AI Review) have zero software usage fees and zero per-image fees; Offline Mode needs no API key for 95%+ standard images, and both AI review modes work with user-supplied free-tier official API keys.
 
 ## Compliance & Legal Pages
 - Terms of Service: https://xiaomie.tools/terms/

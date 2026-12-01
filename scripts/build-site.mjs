@@ -422,21 +422,21 @@ function buildHubHtml(isEn) {
 
             <div class="price-card">
               <div>
-                <div class="price-name">${isEn ? "Lifetime License (Unlimited Local Forever)" : "终身授权（买断即永久免费）"}</div>
+                <div class="price-name">${isEn ? "Lifetime License (All 3 Modes Free Forever)" : "终身授权（买断即全模式永久免费）"}</div>
                 <div class="price-amount">$59 <small>${isEn ? "/ unlimited forever" : "（国内参考价 ¥399）"}</small></div>
                 <p class="price-desc">${isEn
-                  ? "One-time payment: pure local offline mode is 100% free forever with unlimited images and zero per-image fees—unlike comparable tools that charge per image."
-                  : "一次买断终身版后永久免费、不限张数、软件使用无任何其他费用；市面上达到同等画质与排版水平的工具全都是按张收费。"}</p>
+                  ? "One-time payment: all 3 modes (Offline Local + Smart Fast + Deep AI Review via free APIs) are unlimited forever with $0 per-image software fees—unlike comparable tools that charge per image."
+                  : "一次买断终身版后，全部 3 种模式永久免费、不限张数、软件使用无任何其他费用（纯本地模式免 Key 覆盖 95%+，2 个 AI 复查模式也走官方免费 API）；市面上同等画质工具全都是按张收费。"}</p>
               </div>
               <button type="button" class="btn btn-disabled btn-sm" disabled>${isEn ? "Coming Soon" : "即将上线"}</button>
             </div>
           </div>
 
           <div class="byok-notice">
-            <strong>💡 ${isEn ? "Zero Hidden Fees &amp; Optional Cloud BYOK Note:" : "费用透明说明（无任何隐藏费用）："}</strong>
+            <strong>💡 ${isEn ? "Zero Hidden Fees Across All 3 Modes:" : "全模式零隐藏费用说明："}</strong>
             ${isEn
-              ? "With the Lifetime License ($59 / ¥399), <strong>Pure Local Offline Mode covers 95%+ standard e-commerce images forever with $0 extra fees and zero software usage fees</strong>. Only if you optionally switch to third-party cloud vision review for rare complex images do you supply your own free/third-party API key (BYOK)."
-              : "购买终身版（$59 / ¥399）后，<strong>纯本地离线模式永久免费、不限张数，软件使用无任何其他费用</strong>（可覆盖 95%+ 常规电商图）；仅在极少数复杂长尾图你主动选择切云端第三方视觉复查时，才按需填写自己的免费或第三方 API Key（BYOK）。"}
+              ? "With the Lifetime License ($59 / ¥399), <strong>all 3 modes are free forever with unlimited images and $0 software usage fees</strong>: Pure Local Offline Mode needs no key and covers 95%+ standard images; the 2 AI review modes also use <strong>free-tier official APIs</strong> (users simply plug in their own free API keys—no paid per-image charges)."
+              : "购买终身版（$59 / ¥399）后，<strong>全部 3 种模式均永久免费、不限张数，软件使用无任何其他费用</strong>：日常建议先用「纯本地离线模式」（免填 Key 覆盖 95%+ 常规图）；另外 2 个 AI 视觉复查模式对接的也都是各大平台<strong>官方免费 API</strong>（用户免费注册填入即可，无任何按张扣费）。"}
           </div>
         </div>
       </div>
@@ -879,7 +879,7 @@ function renderSuiteDeepShowcase(isZh) {
               <tr>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🖼️ 图片翻译 · 隐私与费用" : "🖼️ Image Translator · Cost"}</td>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "市面上达到或接近同等原图重绘水平的工具，全都是按张持续收费，且原图必须上传云端" : "Every comparable high-quality tool charges recurring per-image fees and requires cloud uploads"}</td>
-                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "买断终身版（¥399 / $59）后，纯本地离线模式<strong>永久免费不限张数、0 按张收费</strong>（覆盖 95%+ 常规电商图，原图不出本机）；支持先免费试用 20 张，另有 ¥100（$14.9）/1000张包" : "One-time Lifetime ($59 / ¥399) unlocks <strong>unlimited $0/image local offline runs forever</strong> (95%+ standard images, zero cloud upload); 20 free trial images; $14.9 / 1,000-img pack"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "买断终身版（¥399 / $59）后，<strong>全部 3 种模式永久免费不限张数、0 按张收费</strong>（本地离线免 Key 覆盖 95%+，2 个 AI 模式也走免费 API，原图不出本机）；支持先免费试用 20 张，另有 ¥100（$14.9）/1000张包" : "One-time Lifetime ($59 / ¥399) unlocks <strong>all 3 modes free forever with $0/image fees</strong> (Offline needs no key for 95%+ images; both AI modes use free-tier APIs); 20 free trial images; $14.9 / 1,000-img pack"}</td>
               </tr>
               <tr>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🎬 轮播视频 · 速度与转化" : "🎬 Carousel Video · Speed"}</td>
@@ -1316,7 +1316,7 @@ Account & Provisioning API: https://api.xiaomie.tools
      - Trial: 20 free images (official built-in trial channel, no API key needed)
      - 1,000-Image Pack: $14.9 (CNY ref ¥100) [80% returning-member price: $11.92 / ¥80]
      - Lifetime License: $59 (CNY ref ¥399, unlimited local image runs) [80% returning-member price: $47.20 / ¥319.2]
-   - Note: Pure Offline Local Mode incurs zero extra API fees; optional cloud deep-review modes use user-supplied free or third-party API keys (BYOK).
+   - Note: After purchasing the Lifetime License, all 3 modes (Offline Local + Smart Fast + Deep AI Review) have zero software usage fees and zero per-image fees; Offline Mode needs no API key for 95%+ standard images, and both AI review modes work with user-supplied free-tier official API keys.
 
 ## Compliance & Legal Pages
 - Terms of Service: https://xiaomie.tools/terms/
