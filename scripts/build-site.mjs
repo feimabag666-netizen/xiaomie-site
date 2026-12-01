@@ -424,7 +424,7 @@ function buildHubHtml(isEn) {
             <div class="price-card">
               <div>
                 <div class="price-name">${isEn ? "Lifetime License (BYOK)" : "终身授权（Lifetime License）"}</div>
-                <div class="price-amount">$29 <small>${isEn ? "/ unlimited" : "（国内参考价 ¥199）"}</small></div>
+                <div class="price-amount">$59 <small>${isEn ? "/ unlimited" : "（国内参考价 ¥399）"}</small></div>
                 <p class="price-desc">${isEn
                   ? "One-time software license with no image count cap in the desktop app (BYOK)."
                   : "一次买断软件终身授权，桌面软件本身处理不设张数上限（需自备 Key）。"}</p>
@@ -436,8 +436,8 @@ function buildHubHtml(isEn) {
           <div class="byok-notice">
             <strong>⚠️ ${isEn ? "Important BYOK Disclosure (Bring Your Own Key):" : "重要说明（必须阅读）："}</strong>
             ${isEn
-              ? "The $14.9 (1,000-Image Pack) and $29 (Lifetime License) are <strong>software licenses only</strong>. Users must configure and pay for their own third-party AI API Key (<strong>BYOK — Bring Your Own Key</strong>); the software license fee does not include third-party API token or image generation credits."
-              : "1,000 张额度包（$14.9 / ¥100）与终身授权（$29 / ¥199）属于桌面软件授权，用户需自行填写并承担第三方 API Key（<strong>BYOK - Bring Your Own Key</strong>），软件授权费不包含第三方 API 调用额度。"}
+              ? "The $14.9 (1,000-Image Pack) and $59 (Lifetime License) are <strong>software licenses only</strong>. Users must configure and pay for their own third-party AI API Key (<strong>BYOK — Bring Your Own Key</strong>); the software license fee does not include third-party API token or image generation credits."
+              : "1,000 张额度包（$14.9 / ¥100）与终身授权（$59 / ¥399）属于桌面软件授权，用户需自行填写并承担第三方 API Key（<strong>BYOK - Bring Your Own Key</strong>），软件授权费不包含第三方 API 调用额度。"}
           </div>
         </div>
       </div>
