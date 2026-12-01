@@ -302,8 +302,7 @@ function buildHubHtml(isEn) {
                 : "全球首创超便捷浏览器网页插件：自动分析并总结网页产品独特卖点、撰写独家故事，协助整理电商图片、视频与参数素材，智能去水印、去敏感词、去品牌词并过滤无关视频。"}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" href="${isEn ? "/generator/en/" : "/generator/"}">${isEn ? "Explore Generator" : "进入产品页"}</a>
-              <a class="btn btn-secondary btn-sm" href="${STUDIO_BASE_URL}" target="_blank" rel="noopener">${isEn ? "Workspace" : "下载与工作台"}</a>
+              <a class="btn btn-primary btn-sm" href="${isEn ? "/generator/en/" : "/generator/"}">${isEn ? "Explore &amp; Download" : "进入产品页与下载"}</a>
             </div>
           </article>
 
@@ -395,7 +394,7 @@ function buildHubHtml(isEn) {
                 ? "Xiaomie Magic Image Translator — Upcoming Desktop Software Pricing"
                 : "《小咩魔法图片翻译（Xiaomie Magic Image Translator）》预热定价说明"}</h3>
             </div>
-            <button type="button" class="btn btn-disabled btn-sm" disabled aria-disabled="true">${isEn ? "Not Yet Open for Orders" : "即将开放 · 暂未开放下单"}</button>
+            <a class="btn btn-secondary btn-sm" href="mailto:info@xiaomie.tools?subject=Image%20Translator%20Trial">${isEn ? "Request Early Trial ↗" : "联系客服预约试用 ↗"}</a>
           </div>
 
           <div class="pricing-grid">
@@ -423,21 +422,21 @@ function buildHubHtml(isEn) {
 
             <div class="price-card">
               <div>
-                <div class="price-name">${isEn ? "Lifetime License (BYOK)" : "终身授权（Lifetime License）"}</div>
-                <div class="price-amount">$59 <small>${isEn ? "/ unlimited" : "（国内参考价 ¥399）"}</small></div>
+                <div class="price-name">${isEn ? "Lifetime License (Unlimited Local Forever)" : "终身授权（买断即永久免费）"}</div>
+                <div class="price-amount">$59 <small>${isEn ? "/ unlimited forever" : "（国内参考价 ¥399）"}</small></div>
                 <p class="price-desc">${isEn
-                  ? "One-time software license with no image count cap in the desktop app (BYOK)."
-                  : "一次买断软件终身授权，桌面软件本身处理不设张数上限（需自备 Key）。"}</p>
+                  ? "One-time payment: pure local offline mode is 100% free forever with unlimited images and zero per-image fees—unlike comparable tools that charge per image."
+                  : "一次买断终身版后永久免费、不限张数、软件使用无任何其他费用；市面上达到同等画质与排版水平的工具全都是按张收费。"}</p>
               </div>
               <button type="button" class="btn btn-disabled btn-sm" disabled>${isEn ? "Coming Soon" : "即将上线"}</button>
             </div>
           </div>
 
           <div class="byok-notice">
-            <strong>⚠️ ${isEn ? "Important BYOK Disclosure (Bring Your Own Key):" : "重要说明（必须阅读）："}</strong>
+            <strong>💡 ${isEn ? "Zero Hidden Fees &amp; Optional Cloud BYOK Note:" : "费用透明说明（无任何隐藏费用）："}</strong>
             ${isEn
-              ? "The $14.9 (1,000-Image Pack) and $59 (Lifetime License) are <strong>software licenses only</strong>. Users must configure and pay for their own third-party AI API Key (<strong>BYOK — Bring Your Own Key</strong>); the software license fee does not include third-party API token or image generation credits."
-              : "1,000 张额度包（$14.9 / ¥100）与终身授权（$59 / ¥399）属于桌面软件授权，用户需自行填写并承担第三方 API Key（<strong>BYOK - Bring Your Own Key</strong>），软件授权费不包含第三方 API 调用额度。"}
+              ? "With the Lifetime License ($59 / ¥399), <strong>Pure Local Offline Mode covers 95%+ standard e-commerce images forever with $0 extra fees and zero software usage fees</strong>. Only if you optionally switch to third-party cloud vision review for rare complex images do you supply your own free/third-party API key (BYOK)."
+              : "购买终身版（$59 / ¥399）后，<strong>纯本地离线模式永久免费、不限张数，软件使用无任何其他费用</strong>（可覆盖 95%+ 常规电商图）；仅在极少数复杂长尾图你主动选择切云端第三方视觉复查时，才按需填写自己的免费或第三方 API Key（BYOK）。"}
           </div>
         </div>
       </div>
@@ -879,8 +878,8 @@ function renderSuiteDeepShowcase(isZh) {
               </tr>
               <tr>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🖼️ 图片翻译 · 隐私与费用" : "🖼️ Image Translator · Cost"}</td>
-                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "原图必须上传云端、按张高额持续扣费" : "Cloud upload required, recurring per-image fees"}</td>
-                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "纯本地离线模式 0 额外费用覆盖 95%+ 常规电商图，原图不出本机；免费试用 20 张，单买 ¥100（$14.9）/1000张 · 终身 ¥399（$59）" : "0-cost Offline Mode covers 95%+ standard images locally; 20 free trial images; $14.9 / 1,000 imgs or $59 lifetime"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;color:#64748b">${isZh ? "市面上达到或接近同等原图重绘水平的工具，全都是按张持续收费，且原图必须上传云端" : "Every comparable high-quality tool charges recurring per-image fees and requires cloud uploads"}</td>
+                <td style="padding:9px 12px;border:1px solid #e2e8f0;background:#f0fdf4;color:#14532d">${isZh ? "买断终身版（¥399 / $59）后，纯本地离线模式<strong>永久免费不限张数、0 按张收费</strong>（覆盖 95%+ 常规电商图，原图不出本机）；支持先免费试用 20 张，另有 ¥100（$14.9）/1000张包" : "One-time Lifetime ($59 / ¥399) unlocks <strong>unlimited $0/image local offline runs forever</strong> (95%+ standard images, zero cloud upload); 20 free trial images; $14.9 / 1,000-img pack"}</td>
               </tr>
               <tr>
                 <td style="padding:9px 12px;border:1px solid #e2e8f0;font-weight:700">${isZh ? "🎬 轮播视频 · 速度与转化" : "🎬 Carousel Video · Speed"}</td>
@@ -899,39 +898,6 @@ function renderSuiteDeepShowcase(isZh) {
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-
-      <div class="ba-card" style="margin-top:20px;border-color:#c7d2fe;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)">
-        <h3>5. ${isZh ? "B2B 外贸批发 vs B2C 零售种草：双模式专项引擎（一键切换）" : "B2B Wholesale vs B2C Retail Storytelling: Dual-Mode Engine"}</h3>
-        <p>${isZh
-          ? "同一商品网页，针对不同买家角色自动切换两套完全不同的专业表达：B2B 聚焦箱规 CBM、装箱数与 OEM 实力；B2C 自动过滤批发话术，直击消费者痛点与独家品牌故事。"
-          : "Switch effortlessly between two specialized engines on the same product page: B2B focuses on carton CBM, MOQ &amp; OEM specs; B2C filters wholesale jargon into high-converting consumer stories."}</p>
-        <div class="ba-pair">
-          <div class="ba-pane" style="border-color:#93c5fd;background:#eff6ff">
-            <span class="ba-tag" style="background:#dbeafe;color:#1d4ed8">${isZh ? "B2B 外贸批发模式" : "B2B Wholesale Mode"}</span>
-            <svg class="ba-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
-              <rect width="260" height="120" rx="8" fill="#fff"/>
-              <rect x="10" y="10" width="240" height="24" rx="5" fill="#dbeafe"/>
-              <text x="18" y="26" font-size="9.5" font-weight="bold" fill="#1e40af">${isZh ? "📦 四级箱规：50×40×35cm · 20件/箱 · 0.07 CBM" : "📦 Carton Spec: 50×40×35cm · 20pcs/ctn · 0.07 CBM"}</text>
-              <rect x="10" y="42" width="240" height="24" rx="5" fill="#e0e7ff"/>
-              <text x="18" y="58" font-size="9.5" font-weight="bold" fill="#3730a3">${isZh ? "🏭 OEM/ODM 定制 + 毛净重/阶梯报价结构表" : "🏭 OEM/ODM Ready + Gross/Net Weight &amp; Tiered Specs"}</text>
-              <rect x="10" y="74" width="240" height="32" rx="5" fill="#f1f5f9"/>
-              <text x="18" y="94" font-size="9" fill="#334155">${isZh ? "适用：外贸开发信、Alibaba、采购报价目录" : "Best for: B2B Quotes, Alibaba, Wholesale Catalogs"}</text>
-            </svg>
-          </div>
-          <div class="ba-pane" style="border-color:#a7f3d0;background:#ecfdf5">
-            <span class="ba-tag" style="background:#d1fae5;color:#047857">${isZh ? "B2C / ToC 零售种草模式" : "B2C Retail Story Mode"}</span>
-            <svg class="ba-svg" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
-              <rect width="260" height="120" rx="8" fill="#fff"/>
-              <rect x="10" y="10" width="240" height="24" rx="5" fill="#d1fae5"/>
-              <text x="18" y="26" font-size="9.5" font-weight="bold" fill="#065f46">${isZh ? "✨ 独家品牌故事 + 5 条高转化场景卖点" : "✨ Exclusive Brand Story + 5 Conversion Bullets"}</text>
-              <rect x="10" y="42" width="240" height="24" rx="5" fill="#dcfce7"/>
-              <text x="18" y="58" font-size="9.5" font-weight="bold" fill="#166534">${isZh ? "🧹 自动剔除“混批/代发/起批量”批发词" : "🧹 Auto-strips MOQ / wholesale factory jargon"}</text>
-              <rect x="10" y="74" width="240" height="32" rx="5" fill="#f0fdf4"/>
-              <text x="18" y="94" font-size="9" fill="#15803d">${isZh ? "适用：Amazon 五点、Shopify 独立站、TikTok Shop" : "Best for: Amazon A+, Shopify DTC, TikTok Shop"}</text>
-            </svg>
-          </div>
         </div>
       </div>
     </div>`;

@@ -296,12 +296,32 @@
           if (checkoutStatus) checkoutStatus.textContent = "✅ Redirecting to secure SaaS checkout...";
           window.open(data.checkoutUrl, "_blank", "noopener");
         } else {
+          const isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+          const planLabel = document.getElementById("checkoutPlanSelect")?.selectedOptions?.[0]?.textContent || planId;
+          const mailSubject = encodeURIComponent(`[XiaoMie Tools] Order & Activation - ${planLabel}`);
+          const mailBody = encodeURIComponent(`Email: ${email}\nPlan: ${planLabel}\n\nPlease send payment instructions & activate my account.`);
+          const mailtoHref = `mailto:info@xiaomie.tools?subject=${mailSubject}&body=${mailBody}`;
           if (checkoutStatus) {
-            checkoutStatus.textContent = `ℹ️ ${data.error || "Global SaaS Checkout is being finalized. Contact info@xiaomie.tools for instant invoice & activation."}`;
+            checkoutStatus.innerHTML = isZh
+              ? `ℹ️ Creem 国际收款渠道审核接入中，正在为您跳转至「联系我们」快速开通：<br><a href="${mailtoHref}" style="color:var(--primary);font-weight:700;text-decoration:underline">📧 立即发送邮件给客服（info@xiaomie.tools）↗</a>`
+              : `ℹ️ Creem global checkout is finalizing—redirecting to Contact Us for fast activation:<br><a href="${mailtoHref}" style="color:var(--primary);font-weight:700;text-decoration:underline">📧 Email Support (info@xiaomie.tools) ↗</a>`;
           }
+          setTimeout(() => {
+            try { checkoutModal?.close(); } catch {}
+            const contactEl = document.getElementById("support") || document.getElementById("contact") || document.querySelector("footer");
+            if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+            else window.location.hash = "#support";
+          }, 900);
         }
       } catch {
-        if (checkoutStatus) checkoutStatus.textContent = "ℹ️ Contact info@xiaomie.tools for immediate checkout & api.xiaomie.tools activation.";
+        if (checkoutStatus) {
+          checkoutStatus.innerHTML = `ℹ️ <a href="mailto:info@xiaomie.tools" style="color:var(--primary);font-weight:700;text-decoration:underline">Contact info@xiaomie.tools</a> for immediate checkout & activation.`;
+        }
+        setTimeout(() => {
+          try { checkoutModal?.close(); } catch {}
+          const contactEl = document.getElementById("support") || document.getElementById("contact") || document.querySelector("footer");
+          if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+        }, 900);
       } finally {
         btnSubmitCheckout.disabled = false;
       }
