@@ -438,3 +438,77 @@ export async function computeCrossAppPricing(env, email) {
     pricing,
   };
 }
+
+export function isOwnerEmail(email) {
+  return OWNER_FREE_EMAILS.has(String(email || "").trim().toLowerCase());
+}
+
+export function getSsoSecret(env) {
+  return (
+    (env && (env.SSO_SECRET || env.OTP_SECRET || env.PURELYMAIL_NOREPLY_PASSWORD || env.PURELYMAIL_PASSWORD)) ||
+    "xiaomie-default-otp-secret-2026"
+  );
+}
+
+export async function signSsoToken(env, email) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  const payloadObj = {
+    email: cleanEmail,
+    isAdmin: isOwnerEmail(cleanEmail),
+    iat: Date.now(),
+    exp: Date.now() + 30 * 24 * 60 * 60 * 1000,
+  };
+  const payload = btoa(JSON.stringify(payloadObj));
+  const sig = await hmacSign(getSsoSecret(env), payload);
+  return `${payload}.${sig}`;
+}
+
+export async function verifySsoToken(env, token) {
+  try {
+    const raw = String(token || "").trim();
+    if (!raw || !raw.includes(".")) return null;
+    const [payload, sig] = raw.split(".");
+    if (!payload || !sig) return null;
+    const expected = await hmacSign(getSsoSecret(env), payload);
+    if (sig !== expected) return null;
+    const data = JSON.parse(atob(payload));
+    if (!data || !data.email || Date.now() > Number(data.exp || 0)) return null;
+    const cleanEmail = String(data.email).trim().toLowerCase();
+    return {
+      email: cleanEmail,
+      isAdmin: isOwnerEmail(cleanEmail),
+      exp: Number(data.exp),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function readSsoCookie(request) {
+  const cookieHeader = (request && request.headers && request.headers.get("Cookie")) || "";
+  const m = cookieHeader.match(/(?:^|;\s*)xm_sso=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
+export function buildSsoCookieHeader(token, maxAge = 2592000) {
+  return `xm_sso=${encodeURIComponent(token)}; Domain=.xiaomie.tools; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax`;
+}
+
+export function buildCredentialCorsHeaders(request) {
+  const origin = (request && request.headers && request.headers.get("Origin")) || "";
+  const allowed =
+    /^https:\/\/([a-z0-9-]+\.)?xiaomie\.tools$/i.test(origin) ||
+    /^https:\/\/[a-z0-9-]+\.pages\.dev$/i.test(origin) ||
+    /^chrome-extension:\/\/[a-p]{32}$/i.test(origin) ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+  if (allowed) {
+    return {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Credentials": "true",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      Vary: "Origin",
+    };
+  }
+  return CORS_HEADERS;
+}

@@ -13,6 +13,7 @@
   // User state (localStorage backed per app_id + unified email + API verified)
   const STORAGE_KEY = `xm_web_account_${APP_ID}_v1`;
   const UNIFIED_EMAIL_KEY = "xm_web_unified_email_v1";
+  const SSO_TOKEN_KEY = "xm_sso_token_v1";
   let otpToken = "";
 
   async function apiPost(path, payload) {
@@ -20,6 +21,7 @@
     try {
       const r = await fetch(`https://api.xiaomie.tools${path}`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body,
       });
@@ -27,6 +29,7 @@
     } catch {
       const r2 = await fetch(path, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body,
       });
@@ -228,6 +231,9 @@
             acc.quotaLimit = data.account.quotaLimit ?? acc.quotaLimit;
             acc.usedCount = data.account.usedCount ?? acc.usedCount;
           }
+          if (data.ssoToken) {
+            try { localStorage.setItem(SSO_TOKEN_KEY, data.ssoToken); } catch {}
+          }
           saveAccount(acc);
           if (otpStatus) otpStatus.textContent = "✅ Verified & Signed In!";
           renderAccountUI();
@@ -247,6 +253,7 @@
       const acc = loadAccount();
       acc.loggedIn = false;
       saveAccount(acc);
+      try { localStorage.removeItem(SSO_TOKEN_KEY); } catch {}
       renderAccountUI();
     });
   }
@@ -337,6 +344,37 @@
       saveAccount(curAcc);
     }
   } catch {}
+
+  // 全系列 SSO 自动核验（#xm_sso / localStorage / .xiaomie.tools Cookie），免重复登录并按当前软件加载独立权益
+  (async function autoRestoreSso() {
+    try {
+      let hashToken = "";
+      const hm = (window.location.hash || "").match(/xm_sso=([^&]+)/);
+      if (hm) {
+        hashToken = decodeURIComponent(hm[1]);
+        try {
+          const cleanHash = window.location.hash.replace(/(?:^#|&)xm_sso=[^&]+/g, "").replace(/^&/, "#");
+          history.replaceState(null, "", window.location.pathname + window.location.search + (cleanHash === "#" ? "" : cleanHash));
+        } catch {}
+      }
+      const token = hashToken || localStorage.getItem(SSO_TOKEN_KEY) || "";
+      const data = await apiPost("/api/account", { action: "verify_sso", ssoToken: token });
+      if (data && data.ok && data.email && data.account) {
+        const acc = loadAccount();
+        acc.loggedIn = true;
+        acc.email = data.email;
+        acc.app_id = data.app_id || APP_ID;
+        acc.plan = data.account.plan || acc.plan;
+        acc.quotaLimit = data.account.quotaLimit ?? acc.quotaLimit;
+        acc.usedCount = data.account.usedCount ?? acc.usedCount;
+        if (data.ssoToken) {
+          try { localStorage.setItem(SSO_TOKEN_KEY, data.ssoToken); } catch {}
+        }
+        saveAccount(acc);
+        renderAccountUI();
+      }
+    } catch {}
+  })();
 
   renderAccountUI();
 

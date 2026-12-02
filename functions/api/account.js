@@ -1,16 +1,18 @@
 import {
+  buildCredentialCorsHeaders,
   computeCrossAppPricing,
   getAllAppAccounts,
   getLedgerKey,
   getOrInitAccount,
   json,
-  optionsResponse,
+  readSsoCookie,
   resolveApp,
   syncAppAccount,
+  verifySsoToken,
 } from "./_shared.js";
 
-export async function onRequestOptions() {
-  return optionsResponse();
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: buildCredentialCorsHeaders(context.request) });
 }
 
 export async function onRequestGet(context) {
@@ -18,8 +20,27 @@ export async function onRequestGet(context) {
     const url = new URL(context.request.url);
     const email = String(url.searchParams.get("email") || "").trim().toLowerCase();
     const action = String(url.searchParams.get("action") || "pricing").trim().toLowerCase();
+    if (action === "verify_sso") {
+      const token = String(url.searchParams.get("ssoToken") || readSsoCookie(context.request) || "").trim();
+      const session = await verifySsoToken(context.env, token);
+      if (!session) {
+        return new Response(JSON.stringify({ ok: false, error: "Invalid or expired SSO session" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...buildCredentialCorsHeaders(context.request) },
+        });
+      }
+      const app = resolveApp(url.searchParams.get("app_id"), "catalog");
+      const account = await getOrInitAccount(context.env, app, session.email);
+      return new Response(
+        JSON.stringify({ ok: true, email: session.email, isAdmin: session.isAdmin, app_id: app.appId, account, ssoToken: token }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...buildCredentialCorsHeaders(context.request) },
+        }
+      );
+    }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return json({ ok: true, service: "xiaomie-account-api", methods: ["GET", "POST"], actions: ["get", "pricing", "overview", "sync", "consume"] }, 200);
+      return json({ ok: true, service: "xiaomie-account-api", methods: ["GET", "POST"], actions: ["get", "pricing", "overview", "sync", "consume", "verify_sso"] }, 200);
     }
     if (action === "overview") {
       const apps = await getAllAppAccounts(context.env, email);
@@ -37,8 +58,28 @@ export async function onRequestPost(context) {
   try {
     const body = await context.request.json().catch(() => ({}));
     const action = String(body.action || "get").trim().toLowerCase();
-    const email = String(body.email || "").trim().toLowerCase();
     const app = resolveApp(body.app_id, "catalog");
+
+    if (action === "verify_sso") {
+      const token = String(body.ssoToken || readSsoCookie(context.request) || "").trim();
+      const session = await verifySsoToken(context.env, token);
+      if (!session) {
+        return new Response(JSON.stringify({ ok: false, error: "Invalid or expired SSO session" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...buildCredentialCorsHeaders(context.request) },
+        });
+      }
+      const account = await getOrInitAccount(context.env, app, session.email);
+      return new Response(
+        JSON.stringify({ ok: true, email: session.email, isAdmin: session.isAdmin, app_id: app.appId, account, ssoToken: token }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...buildCredentialCorsHeaders(context.request) },
+        }
+      );
+    }
+
+    const email = String(body.email || "").trim().toLowerCase();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, error: "Invalid email address" }, 400);

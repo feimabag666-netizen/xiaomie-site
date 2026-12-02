@@ -1,7 +1,16 @@
-import { getOrInitAccount, hmacSign, json, optionsResponse, resolveApp } from "./_shared.js";
+import {
+  buildCredentialCorsHeaders,
+  buildSsoCookieHeader,
+  getOrInitAccount,
+  hmacSign,
+  isOwnerEmail,
+  json,
+  resolveApp,
+  signSsoToken,
+} from "./_shared.js";
 
-export async function onRequestOptions() {
-  return optionsResponse();
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: buildCredentialCorsHeaders(context.request) });
 }
 
 export async function onRequestPost(context) {
@@ -41,15 +50,28 @@ export async function onRequestPost(context) {
 
     const app = resolveApp(data.app_id || requestedApp.appId, "catalog");
     const account = await getOrInitAccount(context.env, app, email);
+    const ssoToken = await signSsoToken(context.env, email);
 
-    return json({
-      ok: true,
-      email,
-      app_id: app.appId,
-      provider: "email_otp",
-      verifiedAt: new Date().toISOString(),
-      account,
-    });
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        email,
+        isAdmin: isOwnerEmail(email),
+        app_id: app.appId,
+        provider: "email_otp",
+        verifiedAt: new Date().toISOString(),
+        ssoToken,
+        account,
+      }),
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Set-Cookie": buildSsoCookieHeader(ssoToken),
+          ...buildCredentialCorsHeaders(context.request),
+        },
+      }
+    );
   } catch (err) {
     return json({ ok: false, error: err?.message || "Verification failed" }, 500);
   }
