@@ -1370,6 +1370,11 @@ function main() {
   writeFileOut("privacy/index.html", buildPrivacyHtml());
   writeFileOut("refund/index.html", buildRefundHtml());
 
+  const adminSrc = path.resolve(WEB_DIR, "..", "admin", "index.html");
+  if (fs.existsSync(adminSrc)) {
+    writeFileOut("admin/index.html", fs.readFileSync(adminSrc, "utf8"));
+  }
+
   writeFileOut("sitemap.xml", buildSitemapXml());
   writeFileOut("robots.txt", buildRobotsTxt());
   writeFileOut("llms.txt", buildLlmsTxt());
