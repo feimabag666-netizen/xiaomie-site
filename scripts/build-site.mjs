@@ -173,6 +173,7 @@ function renderLegalFooter(isZh, extraLangLinksHtml = "") {
     <div class="container footer-inner">
       <div>© 2026 XiaoMie Tools. Operated by Limei Chen. Contact: <a href="mailto:info@xiaomie.tools" style="color:var(--primary);font-weight:700">info@xiaomie.tools</a></div>
       <div class="footer-langs">
+        <a href="${isZh ? "/benchmarks/" : "/en/benchmarks/"}">${isZh ? "🔬 工程压测实录" : "🔬 Engineering Benchmarks"}</a>
         <a href="/terms/">${isZh ? "服务条款 Terms" : "Terms of Service"}</a>
         <a href="/privacy/">${isZh ? "隐私政策 Privacy" : "Privacy Policy"}</a>
         <a href="/refund/">${isZh ? "14 天退款政策 Refund" : "Refund Policy (14-Day)"}</a>
@@ -908,7 +909,10 @@ function renderSuiteDeepShowcase(isZh) {
       </div>
 
       <div class="ba-card" style="margin-top:20px;border-color:#a7f3d0;background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%)">
-        <h3>🔬 ${isZh ? "持续长尾工程压测实录（带日期 · 20 语种 × 1,020 张真实图 = 398,683 区域）" : "Dated Long-Tail Engineering Benchmark Log (20 Languages × 1,020 Real SKUs = 398,683 Regions)"}</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0">🔬 ${isZh ? "持续长尾工程压测实录（带日期 · 20 语种 × 1,020 张真实图 = 398,683 区域）" : "Dated Long-Tail Engineering Benchmark Log (20 Languages × 1,020 Real SKUs = 398,683 Regions)"}</h3>
+          <a class="btn btn-primary btn-sm" href="${isZh ? "/benchmarks/" : "/en/benchmarks/"}">${isZh ? "📊 查看完整压测专题页（20 语种明细与历次改进）→" : "📊 Full Benchmark Lab &amp; 20-Lang Breakdown →"}</a>
+        </div>
         <p>${isZh
           ? "我们不做“一锤子买卖”的玩具工具：每一次架构升级都会在真实跨境电商商品图库上执行上万次多语种长尾压测，公开记录测试日期、样本规模、修复根因与实测通过率，持续压缩长尾翻车率。"
           : "Every major engine upgrade is stress-tested on real cross-border product image corpora across all 20 languages, with dated, reproducible pass rates published below."}</p>
@@ -1303,6 +1307,8 @@ function buildSitemapXml() {
   const urls = [
     `${ROOT_HUB_URL}/`,
     `${ROOT_HUB_URL}/en/`,
+    `${ROOT_HUB_URL}/benchmarks/`,
+    `${ROOT_HUB_URL}/en/benchmarks/`,
     `${CAROUSEL_SITE_URL}/`,
     `${CAROUSEL_SITE_URL}/en/`,
     `${ROOT_HUB_URL}/terms/`,
@@ -1385,6 +1391,7 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Note: After purchasing the Lifetime License, all 3 modes (Offline Local + Smart Fast + Deep AI Review) have zero software usage fees and zero per-image fees; Offline Mode needs no API key for 95%+ standard images, and both AI review modes work with user-supplied free-tier official API keys.
 
 ## Compliance & Legal Pages
+- Engineering Benchmarks & Long-Tail Optimization Log: https://xiaomie.tools/benchmarks/ (ZH) | https://xiaomie.tools/en/benchmarks/ (EN)
 - Terms of Service: https://xiaomie.tools/terms/
 - Privacy Policy: https://xiaomie.tools/privacy/
 - Refund Policy (14-Day Refund Policy): https://xiaomie.tools/refund/
@@ -1408,6 +1415,223 @@ function writeFileOut(relPath, content) {
   fs.writeFileSync(fullPath, content, "utf8");
 }
 
+function buildBenchmarksHtml(isEn) {
+  const isZh = !isEn;
+  const canonical = isEn ? `${ROOT_HUB_URL}/en/benchmarks/` : `${ROOT_HUB_URL}/benchmarks/`;
+  const altSwitch = isEn ? "/benchmarks/" : "/en/benchmarks/";
+  const title = isEn
+    ? "Long-Tail Engineering Benchmarks & Optimization Changelog — XiaoMie Tools"
+    : "小咩魔法系列软件 · 大规模长尾工程压测与持续优化实录（398,683 真实区域）";
+  const desc = isEn
+    ? "Dated, reproducible large-scale engineering benchmarks across 1,020 real cross-border e-commerce SKUs × 20 languages (398,683 text regions, 99.945% zero-overflow, 0 crashes) plus real Before/After showcase."
+    : "公开记录小咩魔法系列软件每一次大规模真实商品图长尾压测与工程优化：1,020 张真实跨品类图 × 20 语种（20,400 次图片测试、398,683 个真实文字区域），99.945% 零溢出、99.976% 清晰可读、0 崩溃。";
+
+  const langRows = [
+    ["zh-CN", "简体中文", 19907, 0, 0, "100.000%"],
+    ["zh-TW", "繁体中文", 19907, 0, 0, "100.000%"],
+    ["ar", "阿拉伯语 (RTL)", 19940, 1, 0, "99.995%"],
+    ["ja", "日语", 19907, 2, 0, "99.990%"],
+    ["ko", "韩语", 19907, 6, 0, "99.970%"],
+    ["vi", "越南语", 19941, 6, 0, "99.970%"],
+    ["nl", "荷兰语", 19941, 9, 0, "99.955%"],
+    ["en", "英语", 19941, 10, 3, "99.950%"],
+    ["id", "印尼语", 19941, 10, 4, "99.950%"],
+    ["ms", "马来语", 19941, 11, 7, "99.945%"],
+    ["pt-PT", "葡萄牙语 (欧)", 19941, 12, 15, "99.940%"],
+    ["tr", "土耳其语", 19941, 12, 2, "99.940%"],
+    ["it", "意大利语", 19941, 13, 3, "99.935%"],
+    ["de", "德语 (长复合词)", 19941, 14, 2, "99.930%"],
+    ["fr", "法语", 19941, 16, 2, "99.920%"],
+    ["th", "泰语 (无空格)", 19941, 17, 11, "99.915%"],
+    ["es", "西班牙语", 19941, 19, 19, "99.905%"],
+    ["pt-BR", "葡萄牙语 (巴)", 19941, 19, 15, "99.905%"],
+    ["ru", "俄语 (西里尔)", 19941, 20, 10, "99.900%"],
+    ["pl", "波兰语", 19941, 24, 1, "99.880%"],
+  ];
+
+  const langRowsHtml = langRows
+    .map(
+      ([code, name, regs, ov, tiny, rate]) => `<tr>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700"><code>${code}</code> ${isZh ? name : ""}</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right">1,020</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right">${regs.toLocaleString("en-US")}</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right;font-weight:700;color:${ov === 0 ? "#15803d" : "#0f172a"}">${ov}</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right;font-weight:700;color:${tiny === 0 ? "#15803d" : "#0f172a"}">${tiny}</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right;color:#15803d;font-weight:700">0</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;text-align:right;font-weight:800;color:#065f46;background:#f0fdf4">${rate}</td>
+      </tr>`
+    )
+    .join("\n");
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    description: desc,
+    datePublished: "2026-11-30",
+    dateModified: "2026-12-04",
+    author: { "@type": "Organization", name: "XiaoMie Tools" },
+    publisher: { "@type": "Organization", name: "XiaoMie Tools", url: ROOT_HUB_URL },
+    mainEntityOfPage: canonical,
+  });
+
+  return `<!doctype html>
+<html lang="${isEn ? "en" : "zh-CN"}" data-app-id="site">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(desc)}" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${ROOT_HUB_URL}/benchmarks/" />
+  <link rel="alternate" hreflang="en" href="${ROOT_HUB_URL}/en/benchmarks/" />
+  <link rel="alternate" hreflang="x-default" href="${ROOT_HUB_URL}/en/benchmarks/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="${isEn ? "/en/" : "/"}"><span class="brand-badge">XM</span><span>XiaoMie Tools</span></a>
+      <nav class="nav-links">
+        <a href="${isEn ? "/en/" : "/"}">${isZh ? "返回首页" : "Home"}</a>
+        <a href="${isEn ? "/carousel/en/" : "/carousel/"}">${isZh ? "轮播视频" : "Carousel Video"}</a>
+        <a href="${isEn ? "/generator/en/" : "/generator/"}">${isZh ? "详情卖点生成器" : "Detail Generator"}</a>
+        <a href="${altSwitch}" class="btn btn-secondary btn-sm">${isZh ? "English" : "中文"}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:36px 20px 64px;max-width:1120px">
+    <section style="background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#065f46 100%);color:#fff;border-radius:18px;padding:34px 28px;margin-bottom:28px">
+      <div style="display:inline-block;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px">
+        🔬 ${isZh ? "XiaoMie Engineering Lab · 持续更新至 2026-12-04" : "XiaoMie Engineering Lab · Updated 2026-12-04"}
+      </div>
+      <h1 style="margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.25">
+        ${isZh ? "大规模长尾工程压测与持续优化实录" : "Large-Scale Long-Tail Engineering Benchmarks &amp; Optimization Log"}
+      </h1>
+      <p style="margin:0 0 22px;color:#e2e8f0;font-size:15px;max-width:860px;line-height:1.65">
+        ${isZh
+          ? "为什么小咩敢说经得起实战检验？因为我们不靠口号，而是用真实跨品类商品图库做数十万级多语种压力测试，把每一次长尾缺陷的发现日期、样本规模、修复根因与复测通过率全部透明公开。"
+          : "We do not rely on marketing claims. Every major release is stress-tested on real cross-border product corpora across 20 languages, with every dated defect, engineering fix, and pass rate documented openly below."}
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px">
+          <div style="font-size:12px;color:#cbd5e1">${isZh ? "单轮真实文字区域" : "Real Regions / Run"}</div>
+          <div style="font-size:26px;font-weight:900;color:#6ee7b7">398,683</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px">
+          <div style="font-size:12px;color:#cbd5e1">${isZh ? "单轮图片×语种次" : "Image × Lang Passes"}</div>
+          <div style="font-size:26px;font-weight:900;color:#fff">20,400</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px">
+          <div style="font-size:12px;color:#cbd5e1">${isZh ? "零溢出通过率" : "Zero-Overflow Rate"}</div>
+          <div style="font-size:26px;font-weight:900;color:#6ee7b7">99.945%</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px">
+          <div style="font-size:12px;color:#cbd5e1">${isZh ? "清晰可读率 (>7px)" : "Legible Font Rate"}</div>
+          <div style="font-size:26px;font-weight:900;color:#6ee7b7">99.976%</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px">
+          <div style="font-size:12px;color:#cbd5e1">${isZh ? "程序崩溃数" : "Runtime Crashes"}</div>
+          <div style="font-size:26px;font-weight:900;color:#fde68a">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ba-card" style="margin-bottom:24px;border-color:#c7d2fe">
+      <h2 style="margin-top:0">📅 ${isZh ? "一、历次大规模测试与工程优化时间线（持续追加）" : "1. Dated Large-Scale Benchmark &amp; Optimization Timeline"}</h2>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <article style="border-left:4px solid #10b981;padding:12px 16px;background:#f8fafc;border-radius:0 10px 10px 0">
+          <div style="font-size:12px;font-weight:800;color:#047857">2026-12-04 · Round 3 · ${isZh ? "小咩魔法图片翻译（全 20 语种 × 1,020 张跨品类终极压测）" : "Image Translator (1,020 Cross-Category SKUs × 20 Languages)"}</div>
+          <h3 style="margin:6px 0 8px;font-size:16px">${isZh ? "20,400 次图片测试 / 398,683 个真实区域：溢出再降 35.9%（达 99.945%），德语小字塌缩直降 85.7%" : "20,400 Image Passes / 398,683 Regions: Overflow -35.9% (99.945%), German Tiny-Font -85.7%"}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#334155;line-height:1.7">
+            <li>${isZh ? "<strong>测试语料</strong>：从真实箱包与不锈钢保温杯两大跨境品类抽取 1,020 张含文字商品图，并行覆盖全 20 语种（每语种均达到上千张测试标准）。" : "<strong>Corpus</strong>: 1,020 real text-bearing product images across Bags &amp; Drinkware × all 20 languages (1,000+ images per language)."}</li>
+            <li>${isZh ? "<strong>攻克根因</strong>：① 窄竖条（如 17×52 / 28×97）自动 -90° 旋转与译后竖框翻转试算；② 8–12px 超扁长条纵向扩容上限解锁至 2.8×；③ 高度充裕但宽度受限框的单侧非对称横向扩容（至 2.45×）与微移避让。" : "<strong>Fixes</strong>: (1) Automatic -90° rotation &amp; post-translation vertical rescue for narrow strips; (2) 8–12px ultra-thin vertical rescue up to 2.8×; (3) Asymmetric horizontal expansion up to 2.45× with smart dx shift."}</li>
+            <li>${isZh ? "<strong>量化收益</strong>：总溢出从 345 降至 <strong>221 / 398,683（0.0554%）</strong>；总小字塌缩从 145 降至 <strong>94 / 398,683（0.0236%）</strong>；简中/繁中达 <strong>100.000%</strong>，阿语 RTL 达 <strong>99.995%</strong>，<strong>0 崩溃</strong>。" : "<strong>Result</strong>: Overflows 345 → <strong>221 / 398,683 (0.0554%)</strong>; tiny-font 145 → <strong>94 / 398,683 (0.0236%)</strong>; zh-CN/zh-TW <strong>100.000%</strong>, AR RTL <strong>99.995%</strong>, <strong>0 crashes</strong>."}</li>
+          </ul>
+        </article>
+
+        <article style="border-left:4px solid #6366f1;padding:12px 16px;background:#f8fafc;border-radius:0 10px 10px 0">
+          <div style="font-size:12px;font-weight:800;color:#4338ca">2026-12-03 · Round 2 · ${isZh ? "全系列四大子项目分代理交叉 QA 验收" : "All 4 Projects Parallel Independent QA Verification"}</div>
+          <h3 style="margin:6px 0 8px;font-size:16px">${isZh ? "轮播视频 / 详情卖点生成器 / 图片翻译 / 统一 SSO 会员中心全链路压测与漏洞清零" : "Full-Stack QA Across Carousel Video, Detail Generator, Image Translator &amp; Unified SSO"}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#334155;line-height:1.7">
+            <li>${isZh ? "<strong>详情卖点生成器</strong>：19/19 核心单测全过（4 轴长宽高与“可放15.6寸电脑”容量隔离、±90° 侧边标注 OCR、独特故事彻底去序号与孤立短行、12 项平台合规雷达正则边界修补）。" : "<strong>Detail Generator</strong>: 19/19 core unit tests passed (4-axis W×D×H vs laptop capacity isolation, ±90° side-strip OCR, clean narrative stories, 12-rule compliance radar edge-case fixes)."}</li>
+            <li>${isZh ? "<strong>轮播视频 &amp; 统一 SSO</strong>：修补 /api/pay 老客 8 折资格严格按商品级资格核验；验证 HMAC-SHA256 跨应用免登录防伪造（伪造令牌严格 401 拦截）。" : "<strong>Carousel Video &amp; SSO</strong>: Hardened per-app 20% returning-member discount gating and verified HMAC-SHA256 cross-app SSO forgery rejection (HTTP 401)."}</li>
+          </ul>
+        </article>
+
+        <article style="border-left:4px solid #0ea5e9;padding:12px 16px;background:#f8fafc;border-radius:0 10px 10px 0">
+          <div style="font-size:12px;font-weight:800;color:#0369a1">2026-11-30 · Round 1 · ${isZh ? "小咩魔法图片翻译（300 真实箱包 SKU × 20 语种 A/B 架构基准）" : "Image Translator (300 Real Bag SKUs × 20 Languages A/B Baseline)"}</div>
+          <h3 style="margin:6px 0 8px;font-size:16px">${isZh ? "111,120 个真实区域 A/B 实测：上线 20 语种预翻译智能排版规划器，溢出暴降 93.7%" : "111,120 Real Regions A/B: Pre-Translation Layout Planner Cuts Overflow by 93.7%"}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#334155;line-height:1.7">
+            <li>${isZh ? "<strong>核心突破</strong>：在翻译执行前即按语种膨胀系数、邻居安全留白、RTL/泰语行距与竖排纯尺寸 -90° 旋转完成布局预规划，配合译后二次精修。" : "<strong>Breakthrough</strong>: Proactive language-aware box expansion, neighbor clearance checks, RTL/Thai spacing, and -90° vertical measurement rotation prior to translation."}</li>
+            <li>${isZh ? "<strong>量化收益</strong>：溢出从基线 1,500 例骤降至 <strong>95 例（-93.7%）</strong>；小字塌缩从 144 例降至 <strong>38 例（-73.6%）</strong>；同轮完成全品类通用场景识别器与 <code>glm-4-flash</code> 文本翻译封禁。" : "<strong>Result</strong>: Overflows 1,500 → <strong>95 (-93.7%)</strong>; tiny-font collapse 144 → <strong>38 (-73.6%)</strong>; 0 crashes."}</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="ba-card" style="margin-bottom:24px;border-color:#a7f3d0">
+      <h2 style="margin-top:0">🌍 ${isZh ? "二、2026-12-04 全 20 语种逐项实测明细表（每语种 1,020 张真实图）" : "2. Full 20-Language Breakdown (2026-12-04 · 1,020 Real Images Each)"}</h2>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+          <thead>
+            <tr style="background:#ecfdf5;color:#065f46;text-align:right">
+              <th style="padding:9px 10px;border:1px solid #bbf7d0;text-align:left">${isZh ? "目标语种" : "Language"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "真实图数" : "Images"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "实测文字区域" : "Regions"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "溢出数" : "Overflow"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "小字塌缩" : "Tiny (≤7px)"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "崩溃" : "Crash"}</th>
+              <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "零溢出通过率" : "Pass Rate"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${langRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ba-card" style="border-color:#e2e8f0">
+      <h2 style="margin-top:0">🖼️ ${isZh ? "三、真实全链路前后对比样本（纯本地离线模式 0 额外费用直出）" : "3. Real End-to-End Before/After Visual Showcase (Pure Offline Local Mode)"}</h2>
+      <p style="color:#475569;font-size:13.5px">${isZh ? "以下全部由软件本地离线引擎（RapidOCR + 20 语种排版规划器 + 腾讯 Hy-MT + LaMa 无损重绘）直接渲染，无任何人工 PS 修图：" : "Rendered directly by our pure offline local pipeline (RapidOCR + Layout Planner + Hy-MT + LaMa) with zero manual Photoshop touch-ups:"}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+        <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+          <img src="/assets/showcase/ba-en-dark.webp" alt="English dark waterproof fabric lossless repaint" loading="lazy" style="width:100%;height:auto;display:block" />
+          <figcaption style="padding:10px 12px;font-size:12.5px;color:#334155"><strong>EN · ${isZh ? "深色防泼水织纹暗底" : "Dark Waterproof Weave"}</strong> — ${isZh ? "完整保留水滴反光与织物细纹" : "Preserves water droplets &amp; fabric weave"}</figcaption>
+        </figure>
+        <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+          <img src="/assets/showcase/ba-ru-frame.webp" alt="Russian high-saturation border frame lossless repaint" loading="lazy" style="width:100%;height:auto;display:block" />
+          <figcaption style="padding:10px 12px;font-size:12.5px;color:#334155"><strong>RU · ${isZh ? "高饱和橙色细白边框" : "High-Saturation White Border"}</strong> — ${isZh ? "框线与刺绣标完整零误伤" : "Crisp borders &amp; stitched logo intact"}</figcaption>
+        </figure>
+        <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+          <img src="/assets/showcase/ba-ar-rtl.webp" alt="Arabic RTL outdoor grass scene lossless repaint" loading="lazy" style="width:100%;height:auto;display:block" />
+          <figcaption style="padding:10px 12px;font-size:12.5px;color:#334155"><strong>AR (RTL) · ${isZh ? "复杂户外草地实景" : "Outdoor Grass Texture"}</strong> — ${isZh ? "草叶纹理无痕补齐 + 阿语右对齐" : "Seamless grass inpainting + RTL layout"}</figcaption>
+        </figure>
+        <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+          <img src="/assets/showcase/ba-ja-scene.webp" alt="Japanese mountain sky gradient lossless repaint" loading="lazy" style="width:100%;height:auto;display:block" />
+          <figcaption style="padding:10px 12px;font-size:12.5px;color:#334155"><strong>JA · ${isZh ? "山野蓝天渐变实景" : "Mountain Sky Gradient"}</strong> — ${isZh ? "蓝天渐变无痕 + 橙黑配色层级继承" : "Flawless sky gradient + color hierarchy"}</figcaption>
+        </figure>
+        <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
+          <img src="/assets/showcase/ba-ko-spec.webp" alt="Korean white studio spec sheet lossless repaint" loading="lazy" style="width:100%;height:auto;display:block" />
+          <figcaption style="padding:10px 12px;font-size:12.5px;color:#334155"><strong>KO · ${isZh ? "白底规格尺寸参数表" : "White Spec &amp; Dimension Sheet"}</strong> — ${isZh ? "尺寸标注精准对齐 + 道具英文零误伤" : "Aligned callouts + prop English preserved"}</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  ${renderLegalFooter(isZh)}
+</body>
+</html>`;
+}
+
 function main() {
   if (fs.existsSync(WEB_DIR)) {
     fs.rmSync(WEB_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
@@ -1421,6 +1645,8 @@ function main() {
 
   writeFileOut("index.html", buildHubHtml(false));
   writeFileOut("en/index.html", buildHubHtml(true));
+  writeFileOut("benchmarks/index.html", buildBenchmarksHtml(false));
+  writeFileOut("en/benchmarks/index.html", buildBenchmarksHtml(true));
   writeFileOut("carousel/index.html", buildCarouselHtml(false));
   writeFileOut("carousel/en/index.html", buildCarouselHtml(true));
 

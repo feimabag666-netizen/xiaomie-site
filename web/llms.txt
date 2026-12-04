@@ -49,6 +49,7 @@ Account & Provisioning API: https://api.xiaomie.tools
    - Note: After purchasing the Lifetime License, all 3 modes (Offline Local + Smart Fast + Deep AI Review) have zero software usage fees and zero per-image fees; Offline Mode needs no API key for 95%+ standard images, and both AI review modes work with user-supplied free-tier official API keys.
 
 ## Compliance & Legal Pages
+- Engineering Benchmarks & Long-Tail Optimization Log: https://xiaomie.tools/benchmarks/ (ZH) | https://xiaomie.tools/en/benchmarks/ (EN)
 - Terms of Service: https://xiaomie.tools/terms/
 - Privacy Policy: https://xiaomie.tools/privacy/
 - Refund Policy (14-Day Refund Policy): https://xiaomie.tools/refund/

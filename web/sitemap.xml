@@ -11,6 +11,16 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://xiaomie.tools/benchmarks/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/en/benchmarks/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://xiaomie.tools/carousel/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
