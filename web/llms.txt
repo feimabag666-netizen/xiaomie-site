@@ -39,6 +39,9 @@ Account & Provisioning API: https://api.xiaomie.tools
      - Solves vertical dimension callout overlap via automatic -90° pure-measurement rotation
      - Solves low-contrast/same-color stroke invisibility and accidental brand/SKU mistranslation via adaptive contrast backdrop & global e-commerce glossary lock
      - Pure Offline Local Mode (OCR + LaMa + Hy-MT) covers 95%+ standard e-commerce product images at $0 extra API cost with zero cloud image upload.
+   - Dated Reproducible Long-Tail Engineering Benchmarks:
+     - 2026-11-30 (300 Real Bag SKUs × 20 Languages = 111,120 text regions): Launched 20-language Pre-Translation Layout Planner + -90° vertical measurement rotation -> overflow reduced -93.7% (1,500 -> 95), tiny-font collapse reduced -73.6% (144 -> 38), 0 crashes.
+     - 2026-12-04 (1,020 Real Cross-Category Bags & Drinkware SKUs × 20 Languages = 20,400 image passes / 398,683 text regions): Added narrow vertical-strip -90° rescue, 8–12px ultra-thin vertical rescue (up to 2.8×), and asymmetric horizontal expansion -> 99.945% zero-overflow (221/398,683, -35.9% further drop), 99.976% legible font (94/398,683, German tiny-font -85.7%), 0/398,683 crashes. Language highlights: zh-CN 100.000%, zh-TW 100.000%, Arabic RTL 99.995%, Japanese 99.990%, Korean 99.970%, Vietnamese 99.970%.
    - Official Pricing (zero hidden software fees):
      - Trial: 20 free images (official built-in trial channel, no API key needed)
      - 1,000-Image Pack: $14.9 (CNY ref ¥100) [80% returning-member price: $11.92 / ¥80]

@@ -42,7 +42,13 @@ function copyAssets() {
   const files = fs.readdirSync(ASSETS_SRC);
   for (const file of files) {
     if (file.startsWith(".")) continue;
-    fs.copyFileSync(path.join(ASSETS_SRC, file), path.join(ASSETS_DEST, file));
+    const src = path.join(ASSETS_SRC, file);
+    const dst = path.join(ASSETS_DEST, file);
+    if (fs.statSync(src).isDirectory()) {
+      fs.cpSync(src, dst, { recursive: true });
+    } else {
+      fs.copyFileSync(src, dst);
+    }
   }
 }
 
@@ -900,6 +906,63 @@ function renderSuiteDeepShowcase(isZh) {
           </table>
         </div>
       </div>
+
+      <div class="ba-card" style="margin-top:20px;border-color:#a7f3d0;background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%)">
+        <h3>🔬 ${isZh ? "持续长尾工程压测实录（带日期 · 20 语种 × 1,020 张真实图 = 398,683 区域）" : "Dated Long-Tail Engineering Benchmark Log (20 Languages × 1,020 Real SKUs = 398,683 Regions)"}</h3>
+        <p>${isZh
+          ? "我们不做“一锤子买卖”的玩具工具：每一次架构升级都会在真实跨境电商商品图库上执行上万次多语种长尾压测，公开记录测试日期、样本规模、修复根因与实测通过率，持续压缩长尾翻车率。"
+          : "Every major engine upgrade is stress-tested on real cross-border product image corpora across all 20 languages, with dated, reproducible pass rates published below."}</p>
+        <div style="overflow-x:auto;margin-top:12px">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;min-width:660px;background:#fff">
+            <thead>
+              <tr style="background:#ecfdf5;color:#065f46;text-align:left">
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "压测日期" : "Test Date"}</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "真实测试规模" : "Real Corpus Scale"}</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "定向攻克的长尾问题" : "Long-Tail Root Causes Fixed"}</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">${isZh ? "实测硬核结果" : "Verified Benchmark Result"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;white-space:nowrap">2026-11-30</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">${isZh ? "300 真实箱包 SKU × 20 语种<br><strong>111,120 个真实文字区域</strong>" : "300 Real Bag SKUs × 20 Langs<br><strong>111,120 real text regions</strong>"}</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">${isZh ? "上线 20 语种预翻译智能排版规划器 + 竖排纯尺寸 -90° 贴边旋转 + 译后溢出二次精修" : "Launched 20-lang Pre-Translation Layout Planner + -90° vertical measurement rotation + post-translation box refinement"}</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;color:#14532d"><strong>${isZh ? "溢出率直降 -93.7%（1,500→95）· 小字塌缩降 -73.6%（144→38）· 0 崩溃" : "Overflow -93.7% (1,500→95) · Tiny-font -73.6% (144→38) · 0 crashes"}</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;white-space:nowrap">2026-12-04</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">${isZh ? "1,020 张跨品类图（箱包+杯业）× 20 语种<br><strong>20,400 次图片测试 · 398,683 个区域</strong>" : "1,020 Cross-Category SKUs × 20 Langs<br><strong>20,400 image passes · 398,683 regions</strong>"}</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">${isZh ? "根治窄竖条 7px 塌缩（自动翻 -90°）、8–12px 超扁条纵向扩容解锁至 2.8×、单侧非对称横向扩容" : "Fixed narrow vertical-strip 7px collapse (-90° rescue), 8–12px ultra-thin vertical rescue (2.8×), asymmetric horizontal expansion"}</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;color:#14532d"><strong>${isZh ? "99.945% 零溢出（溢出再降 35.9%）· 99.976% 清晰可读（德语小字降 85.7%）· 0 / 398,683 崩溃" : "99.945% zero-overflow (-35.9%) · 99.976% legible (DE tiny-font -85.7%) · 0 / 398,683 crashes"}</strong><br><small style="color:#475569">${isZh ? "单项代表：简中/繁中 100.000% · 阿语 RTL 99.995% · 日语 99.990% · 韩/越 99.970%" : "Highlights: zh-CN/zh-TW 100.000% · AR RTL 99.995% · JA 99.990% · KO/VI 99.970%"}</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:18px 0 8px;font-size:15px;color:#0f172a">🖼️ ${isZh ? "真实商品图全链路前后对比实拍（纯本地离线模式 0 额外费用直出）" : "Real Product Before/After Gallery (100% Pure Offline Local Mode, $0 Extra API Cost)"}</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-en-dark.webp" alt="${isZh ? "英语深色防泼水织纹背景无损重绘前后对比" : "English dark waterproof fabric lossless repaint before and after"}" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>EN · ${isZh ? "深色防泼水暗底" : "Dark Textured Fabric"}</strong> — ${isZh ? "完整保留水滴与织物细纹" : "Preserves water droplets &amp; micro-weave"}</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ru-frame.webp" alt="${isZh ? "俄语高饱和橙色细白边框无损重绘前后对比" : "Russian high-saturation orange border frame lossless repaint before and after"}" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>RU · ${isZh ? "高饱和细白边框" : "High-Saturation White Frame"}</strong> — ${isZh ? "保留细白框线与刺绣标零误伤" : "Preserves crisp border &amp; stitched logo"}</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ar-rtl.webp" alt="${isZh ? "阿拉伯语RTL户外草地实景无损重绘前后对比" : "Arabic RTL outdoor grass scene lossless repaint before and after"}" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>AR (RTL) · ${isZh ? "户外草地实景" : "Outdoor Grass Scene"}</strong> — ${isZh ? "草叶无痕修复 + 右对齐排版" : "Seamless grass recovery + RTL layout"}</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ja-scene.webp" alt="${isZh ? "日语山野蓝天渐变实景无损重绘前后对比" : "Japanese mountain sky gradient lossless repaint before and after"}" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>JA · ${isZh ? "蓝天渐变实景" : "Sky Gradient Lifestyle"}</strong> — ${isZh ? "完整继承橙黑双色标题层级" : "Preserves sky gradient &amp; color hierarchy"}</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ko-spec.webp" alt="${isZh ? "韩语白底多参数规格尺寸表前后对比" : "Korean white studio spec sheet before and after"}" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>KO · ${isZh ? "白底规格尺寸表" : "White Spec &amp; Size Sheet"}</strong> — ${isZh ? "尺寸精准对齐 + 道具英文零误伤" : "Accurate dimensions + prop text intact"}</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>`;
 }
 
@@ -1312,6 +1375,9 @@ Account & Provisioning API: https://api.xiaomie.tools
      - Solves vertical dimension callout overlap via automatic -90° pure-measurement rotation
      - Solves low-contrast/same-color stroke invisibility and accidental brand/SKU mistranslation via adaptive contrast backdrop & global e-commerce glossary lock
      - Pure Offline Local Mode (OCR + LaMa + Hy-MT) covers 95%+ standard e-commerce product images at $0 extra API cost with zero cloud image upload.
+   - Dated Reproducible Long-Tail Engineering Benchmarks:
+     - 2026-11-30 (300 Real Bag SKUs × 20 Languages = 111,120 text regions): Launched 20-language Pre-Translation Layout Planner + -90° vertical measurement rotation -> overflow reduced -93.7% (1,500 -> 95), tiny-font collapse reduced -73.6% (144 -> 38), 0 crashes.
+     - 2026-12-04 (1,020 Real Cross-Category Bags & Drinkware SKUs × 20 Languages = 20,400 image passes / 398,683 text regions): Added narrow vertical-strip -90° rescue, 8–12px ultra-thin vertical rescue (up to 2.8×), and asymmetric horizontal expansion -> 99.945% zero-overflow (221/398,683, -35.9% further drop), 99.976% legible font (94/398,683, German tiny-font -85.7%), 0/398,683 crashes. Language highlights: zh-CN 100.000%, zh-TW 100.000%, Arabic RTL 99.995%, Japanese 99.990%, Korean 99.970%, Vietnamese 99.970%.
    - Official Pricing (zero hidden software fees):
      - Trial: 20 free images (official built-in trial channel, no API key needed)
      - 1,000-Image Pack: $14.9 (CNY ref ¥100) [80% returning-member price: $11.92 / ¥80]

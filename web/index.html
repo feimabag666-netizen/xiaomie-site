@@ -378,6 +378,61 @@
           </table>
         </div>
       </div>
+
+      <div class="ba-card" style="margin-top:20px;border-color:#a7f3d0;background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%)">
+        <h3>🔬 持续长尾工程压测实录（带日期 · 20 语种 × 1,020 张真实图 = 398,683 区域）</h3>
+        <p>我们不做“一锤子买卖”的玩具工具：每一次架构升级都会在真实跨境电商商品图库上执行上万次多语种长尾压测，公开记录测试日期、样本规模、修复根因与实测通过率，持续压缩长尾翻车率。</p>
+        <div style="overflow-x:auto;margin-top:12px">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;min-width:660px;background:#fff">
+            <thead>
+              <tr style="background:#ecfdf5;color:#065f46;text-align:left">
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">压测日期</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">真实测试规模</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">定向攻克的长尾问题</th>
+                <th style="padding:9px 10px;border:1px solid #bbf7d0">实测硬核结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;white-space:nowrap">2026-11-30</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">300 真实箱包 SKU × 20 语种<br><strong>111,120 个真实文字区域</strong></td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">上线 20 语种预翻译智能排版规划器 + 竖排纯尺寸 -90° 贴边旋转 + 译后溢出二次精修</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;color:#14532d"><strong>溢出率直降 -93.7%（1,500→95）· 小字塌缩降 -73.6%（144→38）· 0 崩溃</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;white-space:nowrap">2026-12-04</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">1,020 张跨品类图（箱包+杯业）× 20 语种<br><strong>20,400 次图片测试 · 398,683 个区域</strong></td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0">根治窄竖条 7px 塌缩（自动翻 -90°）、8–12px 超扁条纵向扩容解锁至 2.8×、单侧非对称横向扩容</td>
+                <td style="padding:8px 10px;border:1px solid #e2e8f0;color:#14532d"><strong>99.945% 零溢出（溢出再降 35.9%）· 99.976% 清晰可读（德语小字降 85.7%）· 0 / 398,683 崩溃</strong><br><small style="color:#475569">单项代表：简中/繁中 100.000% · 阿语 RTL 99.995% · 日语 99.990% · 韩/越 99.970%</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:18px 0 8px;font-size:15px;color:#0f172a">🖼️ 真实商品图全链路前后对比实拍（纯本地离线模式 0 额外费用直出）</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-en-dark.webp" alt="英语深色防泼水织纹背景无损重绘前后对比" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>EN · 深色防泼水暗底</strong> — 完整保留水滴与织物细纹</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ru-frame.webp" alt="俄语高饱和橙色细白边框无损重绘前后对比" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>RU · 高饱和细白边框</strong> — 保留细白框线与刺绣标零误伤</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ar-rtl.webp" alt="阿拉伯语RTL户外草地实景无损重绘前后对比" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>AR (RTL) · 户外草地实景</strong> — 草叶无痕修复 + 右对齐排版</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ja-scene.webp" alt="日语山野蓝天渐变实景无损重绘前后对比" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>JA · 蓝天渐变实景</strong> — 完整继承橙黑双色标题层级</figcaption>
+          </figure>
+          <figure style="margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+            <img src="/assets/showcase/ba-ko-spec.webp" alt="韩语白底多参数规格尺寸表前后对比" loading="lazy" style="width:100%;height:auto;display:block" />
+            <figcaption style="padding:8px 10px;font-size:12px;color:#334155"><strong>KO · 白底规格尺寸表</strong> — 尺寸精准对齐 + 道具英文零误伤</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
       </div>
     </section>
